@@ -138,3 +138,7 @@
 # PBExpo 2027 LinkedIn outreach scorecard (HeyReach). Counts by campaign and sender only,
 # no names, emails or contact rows. Behind pb-auth sign-in.
 !heyreach-scorecard.html
+
+# PBExpo LinkedIn outreach guide for new account owners. Self-contained, no scripts, no data,
+# no contact rows. Behind pb-auth sign-in.
+!pbexpo-outreach-guide.html
