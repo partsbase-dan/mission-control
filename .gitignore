@@ -134,3 +134,7 @@
 
 # GTM Priority Runway (built from GTM-Strategy/dashboards/runway, behind pb-auth)
 !runway.html
+
+# PBExpo 2027 LinkedIn outreach scorecard (HeyReach). Counts by campaign and sender only,
+# no names, emails or contact rows. Behind pb-auth sign-in.
+!heyreach-scorecard.html
