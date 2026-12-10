@@ -946,8 +946,9 @@ function render(){
   var ready=T.filter(isReady).sort(function(x,y){return (x.rank||999)-(y.rank||999);});
   var gate=T.filter(function(t){return t.status!=='Complete'&&t.status!=='Phase 1 done';}).sort(function(x,y){return y.downstream_count-x.downstream_count;})[0];
   var gateName=gate?(FIVE[gate.id]||gate.task.split(':')[0]):'';
-  var synced=M.days(TODAY,M.d(SEED.generated)), stale=synced>3;
-  document.getElementById('sub').innerHTML='Runway doc, read-only &middot; As of '+fmt(M.iso(TODAY))+' &middot; <span class="sync'+(stale?' stale':'')+'">Synced '+fmt(SEED.generated)+' ('+(synced<=0?'today':synced+' day'+(synced>1?'s':'')+' ago')+')</span> &middot; <span class="fl a" title="Dependency edges and the starting order are proposals until you set them">'+(model.manual?'Your order':'Suggested order')+'</span> &middot; <a class="lnk" href="pbexpo-registration.html">PB Expo registration dashboard &rarr;</a>';
+  var lastAt=0; try{Object.keys(sync.meta||{}).forEach(function(k){var m=sync.meta[k],t=m&&m.at?Date.parse(m.at):0; if(t>lastAt) lastAt=t;});}catch(e){}
+  var live=(typeof sync!=='undefined'&&sync.mode==='live'), lastTxt=lastAt?' &middot; last edit '+new Date(lastAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+  document.getElementById('sub').innerHTML='<span id="sublead">'+(live?'Shared &amp; editable &middot; saves for everyone':'Editable')+'</span>'+lastTxt+' &middot; As of '+fmt(M.iso(TODAY))+' &middot; <span class="sync" title="The task list started from the Runway doc on this date; every change since then is made here">Started from the Runway doc, '+fmt(SEED.generated)+'</span> &middot; <span class="fl a" title="Dependency edges and the starting order are proposals until you set them">'+(model.manual?'Your order':'Suggested order')+'</span> &middot; <a class="lnk" href="pbexpo-registration.html">PB Expo registration dashboard &rarr;</a>';
   var tile=function(k,v,n,link,cls,extra){return '<a href="#'+link+'" title="'+esc(n)+'"><div class="k">'+k+'</div><b'+(cls?' class="'+cls+'"':'')+'>'+v+'</b>'+(extra?'<em class="tn">'+extra+'</em>':'')+'<span>'+n+'</span></a>';};
   document.getElementById('strip').innerHTML=
     tile('Delivered',done.length,doneWs.map(function(x){return x.n+' '+x.w;}).join(', '),'now?done','pos')+
@@ -1407,6 +1408,7 @@ function chip(){
   if(!chipEl){chipEl=document.createElement('div'); chipEl.id='syncchip'; chipEl.setAttribute('role','status'); document.body.appendChild(chipEl);}
   var m=sync.mode, t=sync.busy&&m==='live'?'Saving...':m==='live'?'Live':m==='off'?'This device only':m==='err'?'Offline':'';
   chipEl.className=m+(sync.busy?' busy':''); chipEl.textContent=t; chipEl.style.display=t?'':'none';
+  var sl=document.getElementById('sublead'); if(sl) sl.innerHTML=m==='live'?'Shared &amp; editable &middot; saves for everyone':'Editable';
   chipEl.title=m==='live'?'Edits save for everyone who opens this page. Last sync '+(sync.at?sync.at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'now')+'.':m==='off'?'This copy is not connected to the shared dashboard, so edits stay in this browser.':m==='err'?'Could not reach the shared dashboard. Your edits are kept here and will sync when it is back.':'';
 }
 function uiBusy(){var a=document.activeElement; return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.id!=='selall'&&a.type!=='checkbox')||dp||(ntEl&&ntEl.classList.contains('on'))||drag;}
