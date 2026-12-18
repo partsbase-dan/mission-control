@@ -1,269 +1,405 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PBExpo 2027 testimonial walk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBExpo testimonial walk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#000039;--dblue:#02007F;--blue:#0064E8;--sky:#00C4E8;--yel:#E8DB00;--org:#E8A800;--dorg:#E84700;
---bg:#f3f5fc;--ink:#000039;--mute:#4a4d73;--line:#d9dcec;--card:#fff}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 'Roboto',Arial,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--dorg);outline-offset:2px}
-.top{background:var(--navy);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
-.top .logo svg{height:30px;width:auto;display:block}
-.top h1{font-size:22px;line-height:1.1;margin:0;font-weight:900}
-.top .sub{font-size:13px;color:#c8cff5}
-.prog{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
-.prog div{font-size:12px;color:#c8cff5;line-height:1.2}.prog b{display:block;font-size:22px;color:var(--org);font-weight:900}
-.hash{font-family:'Bruno Ace',Arial,sans-serif;color:var(--yel);font-size:14px}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100dvh - var(--toph,66px));min-height:560px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}}
-.stage{position:relative;background:#fff;overflow:hidden;border-right:1px solid var(--line);touch-action:none}
-@media(max-width:900px){.stage{height:72vh;border-right:0;border-bottom:1px solid var(--line)}}
-#map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
-#map.drag{cursor:grabbing}
-.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,57,.15)}
-.zoom button.sm{font-size:13px}
-.hint{position:absolute;left:12px;bottom:12px;background:rgba(0,0,57,.85);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;pointer-events:none}
-.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-130%);display:none;z-index:3}
-.tip b{color:var(--org)}
-/* map marks */
-.ex{fill:transparent;stroke:transparent;stroke-width:1.5;cursor:pointer}
-.ex:hover,.ex.hit{fill:rgba(0,196,232,.25);stroke:#00C4E8}
-.ex.found{fill:rgba(232,71,0,.25);stroke:#E84700;stroke-width:2.5}
-.pin{cursor:pointer}
-.pin .dot{stroke:#000039;stroke-width:2}
-.pin text{font:700 11px Roboto,Arial,sans-serif;fill:#000039;pointer-events:none;text-anchor:middle;dominant-baseline:central}
-.pin.t1 .dot{fill:#E8A800}.pin.t2 .dot{fill:#0064E8}.pin.t3 .dot{fill:#00C4E8}
-.pin.t2 text{fill:#fff}
-.pin.st-booked .ring{stroke:#02007F;stroke-width:3;fill:none}
-.pin.st-filmed .dot{fill:#000039}.pin.st-filmed text{fill:#E8DB00}
-.pin.st-skipped{opacity:.35}
-.pin.sel .halo{fill:none;stroke:#E84700;stroke-width:4}
-.pin .halo,.pin .ring{fill:none}
-.route{fill:none;stroke-width:3.5;stroke-dasharray:9 6;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
-.r1{stroke:#E84700}.r2{stroke:#02007F}
-.lm text{font:700 12px Roboto,Arial,sans-serif;fill:#E84700;paint-order:stroke;stroke:#fff;stroke-width:4px;text-anchor:middle;pointer-events:none}
-.off{display:none}
-@keyframes pulse{0%{r:14;opacity:1}100%{r:34;opacity:0}}
-.pulse{fill:none;stroke:#E84700;stroke-width:3;opacity:0;animation:pulse 1.2s ease-out 3 forwards;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
-/* side panel */
-.side{background:var(--bg);overflow-y:auto;padding:14px 16px 24px}
-.search{position:relative}
-.search input{width:100%;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
-.sugg{position:absolute;left:0;right:0;top:48px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,57,.18);z-index:5;max-height:300px;overflow-y:auto;display:none}
-.sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;min-height:44px}
-.sugg button:hover,.sugg button.k{background:var(--bg)}
-.sugg span{color:var(--mute);font-size:13px;flex:none}
-.sec{margin-top:14px}
-.sec h3{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:36px;padding:0 12px;border-radius:18px;border:2px solid var(--blue);background:#fff;font-size:14px;font-weight:500}
-.chip[aria-pressed=true]{background:var(--blue);color:#fff}
-.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);border:1.5px solid #000039}
-.player{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
-.player button{min-height:40px;min-width:44px;border-radius:8px;border:0;background:var(--navy);color:#fff;font-weight:700;padding:0 10px}
-.player .ps{flex:1;font-size:14px;text-align:center}
-.detail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
-.detail.empty{color:var(--mute);font-size:14px}
-.dhead{display:flex;gap:10px;align-items:flex-start}
-.badge{flex:none;min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;font-weight:900;padding:0 8px}
-.b1{background:var(--org)}.b2{background:var(--blue);color:#fff}.b3{background:var(--sky)}.b0{background:var(--line)}
-.dname{font-size:18px;font-weight:900;line-height:1.2}
-.dmeta{font-size:13px;color:var(--mute)}
-.yrs{margin:8px 0 4px}.yr{display:inline-block;font-size:12px;font-weight:700;background:var(--sky);color:#000039;border-radius:4px;padding:1px 6px;margin:0 4px 3px 0}
-.yr.no{background:var(--line);color:var(--mute);font-weight:500}
-.dnote{font-size:14px;margin:6px 0}
-.status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.status button{min-height:40px;border-radius:8px;border:2px solid var(--line);background:#fff;font-size:13px;font-weight:500}
-.status button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
-.near{margin-top:10px;font-size:13px}
-.near button{border:0;background:none;color:var(--blue);text-decoration:underline;padding:2px 0;font-size:13px}
-.tabs{display:flex;gap:4px;margin-top:16px;border-bottom:2px solid var(--line)}
-.tabs button{border:0;background:none;padding:8px 10px;font-weight:700;font-size:14px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;min-height:44px}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--dorg)}
-.list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;min-height:52px}
-.list button.sel{border-color:var(--dorg);box-shadow:0 0 0 2px var(--dorg) inset}
-.list .ln{font-weight:700;line-height:1.2}.list .lm2{font-size:12px;color:var(--mute)}
-.list .st{margin-left:auto;font-size:12px;font-weight:700;flex:none;padding:2px 8px;border-radius:10px;background:var(--bg)}
-.list .st.filmed{background:var(--navy);color:var(--yel)}.list .st.booked{background:var(--dblue);color:#fff}.list .st.skipped{color:var(--mute)}
-.list .sm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900}
-.reset{margin-top:14px;border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;min-height:32px}
-/* below the fold */
-.more{max-width:1240px;margin:0 auto;padding:10px 20px 40px}
-.more h2{font-size:26px;line-height:1.15;margin:34px 0 6px;font-weight:900}
-.more h2+p{margin-top:0;color:var(--mute);max-width:75ch}
-.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
-.q{background:var(--navy);color:#fff;border-radius:10px;padding:16px}
-.q b{display:block;color:var(--org);font-size:26px;font-weight:900;line-height:1}
-.q p{margin:6px 0 0;font-size:16px;line-height:1.35}
-.q small{display:block;color:#b8c0ee;font-size:13px;margin-top:6px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
-.cols h3{margin:16px 0 4px}
-ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}
-.notes{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:34px;padding-top:10px}
-.notes li{margin-bottom:5px}
+  :root{
+    --navy:#002857; --blue:#007FE9; --purple:#6941C6; --teal:#12B5A0; --pale:#CEE2F4; --track:#EAF2FC; --ink:#333333; --muted:#647089; --line:#E3ECF7;
+    --green:#0E7A4E; --green-bg:#E7F6EF; --amber:#8A4B08; --amber-bg:#FFF4DC;
+    --card:0 12px 26px rgba(0,40,87,.09); --radius:16px;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{background:#FCFEFF}
+  body{margin:0;color:var(--ink);font:400 15px/1.55 Roboto,"Segoe UI",Arial,sans-serif;min-height:100vh;overflow-x:clip;
+    background:
+      radial-gradient(ellipse 58% 42% at 0% 0%, #DAEAFE 0, rgba(218,234,254,0) 100%),
+      radial-gradient(ellipse 52% 38% at 100% 0%, #EDF5FF 0, rgba(237,245,255,0) 100%),
+      radial-gradient(ellipse 55% 40% at 0% 100%, #DBFBF4 0, rgba(219,251,244,0) 100%),
+      radial-gradient(ellipse 55% 40% at 100% 100%, #D4E8FF 0, rgba(212,232,255,0) 100%), #FCFEFF;
+    background-attachment:fixed}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  [hidden]{display:none!important}
+  .tab{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+    padding:9px 34px 9px 22px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);margin-left:-20px}
+  .wrap{max-width:1320px;margin:0 auto;padding:24px 20px 56px}
+  header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin:14px 0 22px}
+  h1{font-size:36px;line-height:1.08;letter-spacing:-.016em;margin:14px 0 6px;font-weight:900;color:var(--navy)}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .seg{display:inline-flex;background:#fff;border-radius:12px;padding:4px;box-shadow:var(--card)}
+  .seg button{border:0;background:transparent;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:9px;min-height:40px}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:700}
+  .btn{border:1px solid var(--pale);background:#fff;font-size:13px;font-weight:700;color:var(--navy);padding:8px 14px;border-radius:9px;min-height:40px}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{color:#fff;filter:brightness(1.08)}
+  .answer{background:linear-gradient(135deg,#003C74,#002857);color:#fff;border-radius:var(--radius);padding:24px 30px;margin-bottom:20px;box-shadow:0 16px 32px rgba(0,127,233,.13)}
+  .answer p{margin:0;font-size:21px;line-height:1.35;font-weight:700;max-width:920px}
+  .answer small{display:block;margin-top:10px;color:#B9D3F7;font-size:13px}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--radius);box-shadow:var(--card);margin-bottom:20px}
+  .strip div{padding:18px 24px;border-left:1px solid var(--line)} .strip div:first-child{border-left:0}
+  .strip b{display:block;font-size:30px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.15} .strip span{font-size:13px;color:var(--muted)}
+  .strip b.blue{color:var(--blue)}
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--card);padding:24px 26px;margin-bottom:20px}
+  .card h2{font-size:17px;margin:4px 0 2px;font-weight:900;color:var(--navy)}
+  .card .h2sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+  .grid2>.card{margin-bottom:0}
+  .note{color:var(--muted);font-size:12.5px;margin:12px 0 0}
+  footer{color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.6;max-width:920px}
+  footer ul{padding-left:18px;margin:6px 0}
+
+  /* map view */
+  .mapcard{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 370px;height:calc(100dvh - 150px);min-height:620px}
+  .stage{position:relative;background:#fff;overflow:hidden;border-right:1px solid var(--line);touch-action:none}
+  #map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
+  #map.drag{cursor:grabbing}
+  .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+  .zoom button{width:44px;height:44px;border-radius:12px;border:0;background:#fff;font-size:22px;font-weight:700;color:var(--navy);box-shadow:var(--card)}
+  .zoom button.sm{font-size:13px}
+  .legend{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);border-radius:12px;box-shadow:var(--card);padding:8px 12px;font-size:12.5px;color:var(--navy);display:grid;gap:3px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .hint{position:absolute;left:12px;bottom:12px;background:rgba(0,40,87,.88);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;pointer-events:none}
+  .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%);display:none;z-index:3}
+  .ex{fill:transparent;stroke:transparent;stroke-width:1.5;cursor:pointer}
+  .ex:hover,.ex.hit{fill:rgba(0,127,233,.18);stroke:#007FE9}
+  .ex.found{fill:rgba(0,127,233,.22);stroke:#007FE9;stroke-width:2.5}
+  .pin{cursor:pointer}
+  .pin .dot{stroke:#fff;stroke-width:2.5}
+  .pin text{font:700 11px Roboto,Arial,sans-serif;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+  .pin.d1 .dot{fill:#007FE9}.pin.d2 .dot{fill:#6941C6}
+  .pin.t2 .dot{fill:#002857}.pin.t3 .dot{fill:#12B5A0}
+  .pin .halo,.pin .ring{fill:none}
+  .pin.st-booked .ring{stroke:#8A4B08;stroke-width:3;stroke-dasharray:4 3}
+  .pin.st-filmed .dot{fill:#0E7A4E}
+  .pin.st-skipped{opacity:.3}
+  .pin.sel .halo{stroke:#002857;stroke-width:3}
+  .route{fill:none;stroke-width:3.5;stroke-dasharray:9 6;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;opacity:.9}
+  .r1{stroke:#007FE9}.r2{stroke:#6941C6}
+  .lm text{font:700 12px Roboto,Arial,sans-serif;fill:#002857;paint-order:stroke;stroke:#fff;stroke-width:4px;text-anchor:middle;pointer-events:none}
+  .off{display:none}
+  @keyframes pulse{0%{r:14;opacity:1}100%{r:34;opacity:0}}
+  .pulse{fill:none;stroke:#007FE9;stroke-width:3;opacity:0;animation:pulse 1.2s ease-out 3 forwards;pointer-events:none}
+  @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+  .side{overflow-y:auto;padding:18px 18px 24px;background:#fff}
+  .search{position:relative}
+  .search input{width:100%;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--pale);border-radius:10px;background:#fff;color:var(--navy)}
+  .sugg{position:absolute;left:0;right:0;top:48px;background:#fff;border-radius:12px;box-shadow:0 12px 26px rgba(0,40,87,.18);z-index:5;max-height:300px;overflow-y:auto;display:none}
+  .sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;min-height:44px;color:var(--navy)}
+  .sugg button:hover,.sugg button.k{background:var(--track)}
+  .sugg span{color:var(--muted);font-size:13px;flex:none}
+  .sec{margin-top:16px}
+  .sec .eyebrow{display:block;margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--pale);background:#fff;font-size:13px;font-weight:500;color:var(--muted)}
+  .chip[aria-pressed=true]{background:var(--track);border-color:var(--blue);color:var(--navy);font-weight:700}
+  .chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+  .player{display:flex;align-items:center;gap:8px;background:var(--track);border-radius:12px;padding:6px}
+  .player button{min-height:40px;min-width:44px;border-radius:9px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:18px}
+  .player .ps{flex:1;font-size:13px;text-align:center;color:var(--navy)}
+  .detail{background:var(--track);border-radius:12px;padding:14px;margin-top:16px}
+  .detail.empty{color:var(--muted);font-size:13.5px}
+  .dhead{display:flex;gap:10px;align-items:flex-start}
+  .badge{flex:none;min-width:40px;height:40px;border-radius:20px;display:grid;place-items:center;font-weight:900;color:#fff;padding:0 8px}
+  .bd1{background:var(--blue)}.bd2{background:var(--purple)}.bt2{background:var(--navy)}.bt3{background:var(--teal)}.bt0{background:#B7C3D6}
+  .dname{font-size:17px;font-weight:900;line-height:1.2;color:var(--navy)}
+  .dmeta{font-size:13px;color:var(--muted)}
+  .yrs{margin:8px 0 2px}.yr{display:inline-block;font-size:12px;font-weight:700;background:var(--blue);color:#fff;border-radius:6px;padding:1px 7px;margin:0 4px 3px 0}
+  .yr.no{background:#fff;color:#9AA6BC;font-weight:500}
+  .dnote{font-size:13.5px;margin:8px 0 0;color:var(--ink)}
+  .dwhy{font-size:13.5px;margin:8px 0 0;color:var(--navy)}
+  .dwhy b{color:var(--blue)}
+  .status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+  .status button{min-height:38px;border-radius:9px;border:1px solid var(--pale);background:#fff;font-size:12.5px;font-weight:500;color:var(--navy)}
+  .status button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .near{margin-top:10px;font-size:13px;color:var(--muted)}
+  .near button{border:0;background:none;color:var(--blue);font-weight:500;padding:2px 0;font-size:13px}
+  .ltabs{display:flex;gap:2px;margin-top:18px;border-bottom:1px solid var(--line)}
+  .ltabs button{border:0;background:none;padding:8px 10px;font-weight:700;font-size:13px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:42px}
+  .ltabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--blue)}
+  .list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:9px 4px;min-height:52px}
+  .list button:hover{background:#F7FAFE}
+  .list button.sel{background:var(--track)}
+  .list .ln{font-weight:700;line-height:1.2;color:var(--navy)}.list .lm2{font-size:12px;color:var(--muted)}
+  .sm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+  .pill{margin-left:auto;flex:none;display:inline-flex;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+  .pill.filmed{background:var(--green-bg);color:var(--green)}.pill.booked{background:var(--amber-bg);color:var(--amber)}.pill.skipped{background:#EEF1F6;color:var(--muted)}
+  .reset{margin-top:12px;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;min-height:32px}
+
+  /* why view */
+  .crit{display:grid;gap:12px;margin:6px 0 0;padding:0;list-style:none;counter-reset:c}
+  .crit li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+  .crit li::before{counter-increment:c;content:counter(c);width:30px;height:30px;border-radius:50%;background:var(--track);color:var(--blue);font-weight:900;display:grid;place-items:center}
+  .crit b{color:var(--navy)}
+  .brow{display:grid;grid-template-columns:110px 1fr 48px;gap:14px;align-items:center;padding:6px 0;font-size:14px}
+  .brow .nm{font-weight:500;color:var(--navy)}
+  .bar{height:14px;background:var(--track);border-radius:7px}
+  .bar i{display:block;height:100%;background:#9DB4D6;border-radius:7px}
+  .bar i.hot{background:var(--blue)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+  .days{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .day h3{margin:0 0 2px;font-size:16px;color:var(--navy)}
+  .day .dsub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .stop{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .stop b{color:var(--navy)} .stop .bk{font-size:12.5px;color:var(--muted)} .stop p{margin:2px 0 4px;font-size:13.5px}
+  .stop a{color:var(--blue);text-decoration:none;font-weight:500;font-size:12.5px}
+  .out{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+  .out li{background:var(--track);border-radius:10px;padding:10px 14px;font-size:14px} .out b{color:var(--navy)}
+  .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .share textarea{width:100%;min-height:170px;border:1px solid var(--pale);border-radius:10px;padding:12px;font-size:14px;line-height:1.5;color:var(--ink);resize:vertical;margin-top:6px}
+  .toast{font-size:13px;color:var(--green);font-weight:700}
+
+  /* kit view */
+  .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+  .q{background:var(--track);border-radius:12px;padding:16px}
+  .q b{display:block;color:var(--blue);font-size:26px;font-weight:900;line-height:1}
+  .q p{margin:6px 0 0;font-size:16px;line-height:1.35;color:var(--navy);font-weight:500}
+  .q small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+  ol.steps{padding-left:20px;margin:6px 0 0}ol.steps li{margin-bottom:8px}
+
+  @media(max-width:980px){
+    .mapcard{grid-template-columns:minmax(0,1fr);height:auto}
+    .stage{height:70vh;border-right:0;border-bottom:1px solid var(--line)}
+    .strip{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0}
+    .strip div:nth-child(n+3){border-top:1px solid var(--line)}
+    .grid2,.days{grid-template-columns:1fr}
+    h1{font-size:30px}
+    .legend{display:none}
+    .answer p{font-size:18px}
+  }
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="logo"><?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="46.03 612.64 570.50 82.75" width="570.50" height="82.75" role="img" aria-label="PBExpo 2027, Presented by PartsBase">
-<defs>
-
-</defs>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 472.921875 640.671875 L 471.992188 644.085938 C 471.652344 645.355469 471.117188 645.636719 470.128906 645.636719 L 466.714844 645.636719 L 468.464844 639.117188 L 472.074219 639.117188 C 473.0625 639.117188 473.261719 639.398438 472.921875 640.671875 M 479.128906 644.113281 L 480.089844 640.558594 C 481.078125 636.890625 478.398438 636.15625 476.675781 636.15625 L 462.058594 636.15625 L 457.234375 654.214844 L 464.429688 654.214844 L 465.898438 648.742188 L 472.867188 648.742188 C 475.238281 648.742188 478.171875 647.695312 479.128906 644.113281 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 489.429688 650.011719 C 488.980469 651.703125 488.867188 651.621094 487.597656 651.621094 L 486.042969 651.621094 C 485.027344 651.621094 484.660156 651.449219 484.945312 650.492188 L 485.3125 649.050781 C 485.5625 648.089844 486.015625 647.921875 487.03125 647.921875 L 489.996094 647.921875 Z M 490.925781 644.394531 C 490.785156 645.015625 490.785156 644.929688 490.703125 645.328125 L 483.503906 645.328125 C 480.515625 645.328125 479.328125 646.570312 478.59375 649.332031 L 478.339844 650.207031 C 477.605469 652.972656 478.113281 654.214844 481.105469 654.214844 L 494.960938 654.214844 C 495.242188 653.226562 495.273438 653.085938 495.636719 651.730469 L 497.191406 645.890625 C 498.179688 642.25 497.246094 640.953125 494.058594 640.953125 L 483.789062 640.953125 L 483.082031 643.546875 L 490.023438 643.546875 C 490.953125 643.546875 491.097656 643.800781 490.925781 644.394531 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 504.105469 654.214844 C 504.472656 652.832031 504.445312 653.003906 504.925781 651.167969 L 506.671875 644.648438 C 506.898438 643.832031 507.238281 643.546875 508.054688 643.546875 L 511.527344 643.546875 C 511.726562 642.84375 512.0625 641.601562 512.230469 640.953125 L 504.925781 640.953125 C 501.792969 640.953125 499.984375 642.8125 499.195312 645.777344 L 497.757812 651.167969 C 497.273438 653.003906 497.304688 652.890625 496.9375 654.214844 Z M 504.105469 654.214844 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 521.847656 651.621094 L 519.0625 651.621094 C 517.875 651.621094 517.792969 651.394531 518.015625 650.546875 L 519.878906 643.546875 L 524.054688 643.546875 L 524.761719 640.953125 L 520.585938 640.953125 L 521.347656 638.074219 L 514.6875 638.074219 L 511.472656 650.066406 C 510.597656 653.371094 512.203125 654.214844 514.320312 654.214844 L 521.574219 654.214844 L 522.277344 651.621094 Z M 521.847656 651.621094 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 533.960938 645.042969 C 533.792969 644.703125 533.707031 644.3125 534.046875 643.941406 C 534.355469 643.578125 534.527344 643.546875 535.203125 643.546875 L 538.136719 643.546875 L 538.84375 640.953125 L 529.871094 640.953125 C 528.65625 640.953125 527.695312 641.148438 526.792969 642.222656 C 525.863281 643.320312 525.777344 644.675781 526.257812 645.777344 L 528.234375 650.011719 C 528.429688 650.433594 528.34375 650.855469 528.0625 651.167969 C 527.839844 651.449219 527.441406 651.621094 526.960938 651.621094 L 523.945312 651.621094 L 523.238281 654.214844 L 532.691406 654.214844 C 533.875 654.214844 534.835938 653.933594 535.625 652.832031 C 536.8125 651.167969 536.078125 649.671875 535.824219 649.136719 Z M 533.960938 645.042969 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 553.347656 640.21875 C 552.953125 641.714844 552.785156 642.277344 552.785156 642.277344 C 552.585938 643.039062 552.078125 643.40625 551.402344 643.40625 L 547.789062 643.40625 L 548.917969 639.144531 L 552.558594 639.144531 C 553.289062 639.144531 553.546875 639.457031 553.347656 640.21875 M 551.625 647.695312 C 551.625 647.695312 551.402344 648.542969 551.035156 649.871094 C 550.78125 650.828125 550.214844 651.226562 549.144531 651.226562 L 545.671875 651.226562 L 547 646.285156 L 550.527344 646.285156 C 551.597656 646.285156 551.851562 646.851562 551.625 647.695312 M 558.34375 644.339844 C 559.019531 644.058594 559.894531 642.871094 560.179688 641.828125 L 560.601562 640.191406 C 561.304688 637.539062 560.574219 636.15625 557.664062 636.15625 L 542.484375 636.15625 L 537.660156 654.214844 L 553.289062 654.214844 C 556.027344 654.214844 557.554688 652.636719 558.203125 650.207031 L 559.078125 646.964844 C 559.472656 645.46875 558.9375 644.789062 558.34375 644.339844 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 570.703125 650.011719 C 570.253906 651.703125 570.140625 651.621094 568.867188 651.621094 L 567.316406 651.621094 C 566.300781 651.621094 565.933594 651.449219 566.214844 650.492188 L 566.582031 649.050781 C 566.835938 648.09375 567.289062 647.921875 568.304688 647.921875 L 571.269531 647.921875 Z M 575.332031 640.953125 L 565.058594 640.953125 L 564.355469 643.550781 L 571.296875 643.550781 C 572.226562 643.550781 572.367188 643.804688 572.199219 644.394531 C 572.058594 645.015625 572.058594 644.929688 571.972656 645.324219 L 564.777344 645.324219 C 561.785156 645.324219 560.601562 646.566406 559.867188 649.332031 L 559.613281 650.207031 C 558.878906 652.972656 559.386719 654.214844 562.378906 654.214844 L 576.234375 654.214844 C 576.515625 653.226562 576.542969 653.085938 576.910156 651.730469 L 578.464844 645.890625 C 579.449219 642.25 578.519531 640.953125 575.332031 640.953125 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 588.707031 645.042969 C 588.539062 644.703125 588.453125 644.3125 588.792969 643.941406 C 589.101562 643.578125 589.269531 643.546875 589.949219 643.546875 L 592.882812 643.546875 L 593.589844 640.953125 L 584.617188 640.953125 C 583.402344 640.953125 582.441406 641.148438 581.539062 642.222656 C 580.609375 643.320312 580.523438 644.675781 581.003906 645.777344 L 582.980469 650.011719 C 583.175781 650.433594 583.089844 650.855469 582.808594 651.167969 C 582.585938 651.449219 582.1875 651.621094 581.710938 651.621094 L 578.6875 651.621094 L 577.984375 654.214844 L 587.4375 654.214844 C 588.625 654.214844 589.582031 653.933594 590.371094 652.832031 C 591.558594 651.167969 590.824219 649.671875 590.570312 649.136719 Z M 588.707031 645.042969 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 605.808594 644.621094 L 605.242188 646.707031 L 600.585938 646.707031 L 601.152344 644.621094 C 601.351562 643.859375 601.660156 643.546875 602.394531 643.546875 L 605.132812 643.546875 C 605.863281 643.546875 606.003906 643.859375 605.808594 644.621094 M 609.449219 640.953125 L 599.316406 640.953125 C 596.328125 640.953125 595.140625 642.195312 594.40625 644.960938 L 592.996094 650.207031 C 592.265625 652.972656 592.773438 654.214844 595.761719 654.214844 L 607.277344 654.214844 L 607.980469 651.621094 L 600.8125 651.621094 C 599.742188 651.621094 599.375 651.222656 599.65625 650.265625 L 599.910156 649.304688 L 611.058594 649.304688 L 612.214844 644.960938 C 612.949219 642.195312 612.441406 640.953125 609.449219 640.953125 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 502.695312 663.300781 C 504.445312 662.703125 506.957031 661.472656 507.988281 660.980469 C 508.960938 660.519531 511.226562 659.441406 511.226562 659.441406 C 511.226562 659.441406 510.457031 658.785156 507.722656 660.050781 L 501.074219 659.058594 L 500.109375 659.375 L 505.355469 661.183594 L 505.324219 661.195312 C 504.191406 661.691406 503.035156 662.167969 502.058594 662.511719 L 500.152344 661.617188 L 498.695312 661.648438 L 500.613281 662.863281 C 497.320312 663.722656 494.796875 663.6875 492.507812 663.644531 C 482.496094 663.457031 474.445312 659.777344 474.539062 654.792969 C 474.5625 653.542969 475.105469 651.84375 476.042969 650.78125 C 474.214844 652.148438 473.054688 653.796875 473.101562 655.585938 C 473.25 661.367188 482.59375 664.847656 492.085938 664.964844 C 493.253906 664.980469 494.320312 664.945312 495.292969 664.878906 C 495.292969 664.878906 496.777344 664.824219 498.398438 664.5 C 500.671875 664.046875 501.609375 663.671875 502.695312 663.300781 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 371.472656 644.851562 L 373.484375 644.851562 C 374.078125 644.851562 374.53125 644.710938 374.847656 644.429688 C 375.160156 644.152344 375.316406 643.746094 375.316406 643.214844 C 375.316406 642.695312 375.15625 642.28125 374.839844 641.96875 C 374.523438 641.660156 374.085938 641.5 373.53125 641.492188 L 371.472656 641.492188 Z M 371.472656 646.199219 L 371.472656 649.773438 L 369.800781 649.773438 L 369.800781 640.140625 L 373.484375 640.140625 C 374.558594 640.140625 375.414062 640.421875 376.046875 640.984375 C 376.679688 641.542969 376.996094 642.285156 376.996094 643.207031 C 376.996094 644.152344 376.6875 644.886719 376.066406 645.414062 C 375.445312 645.9375 374.578125 646.199219 373.464844 646.199219 Z M 371.472656 646.199219 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 381.996094 644.082031 C 381.785156 644.046875 381.566406 644.03125 381.339844 644.03125 C 380.605469 644.03125 380.109375 644.3125 379.851562 644.878906 L 379.851562 649.769531 L 378.246094 649.769531 L 378.246094 642.613281 L 379.78125 642.613281 L 379.820312 643.414062 C 380.207031 642.792969 380.746094 642.480469 381.433594 642.480469 C 381.664062 642.480469 381.851562 642.515625 382.003906 642.574219 Z M 381.996094 644.082031 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 385.945312 643.773438 C 385.503906 643.773438 385.148438 643.925781 384.875 644.234375 C 384.605469 644.542969 384.433594 644.972656 384.355469 645.527344 L 387.417969 645.527344 L 387.417969 645.40625 C 387.382812 644.867188 387.242188 644.460938 386.988281 644.183594 C 386.738281 643.910156 386.390625 643.773438 385.945312 643.773438 M 386.136719 649.902344 C 385.117188 649.902344 384.292969 649.582031 383.660156 648.941406 C 383.027344 648.300781 382.710938 647.445312 382.710938 646.378906 L 382.710938 646.179688 C 382.710938 645.464844 382.847656 644.828125 383.125 644.265625 C 383.398438 643.703125 383.785156 643.265625 384.285156 642.953125 C 384.78125 642.640625 385.339844 642.484375 385.953125 642.484375 C 386.925781 642.484375 387.679688 642.792969 388.210938 643.414062 C 388.742188 644.039062 389.007812 644.917969 389.007812 646.054688 L 389.007812 646.703125 L 384.332031 646.703125 C 384.378906 647.292969 384.578125 647.761719 384.921875 648.105469 C 385.269531 648.449219 385.703125 648.621094 386.230469 648.621094 C 386.964844 648.621094 387.566406 648.324219 388.027344 647.726562 L 388.894531 648.554688 C 388.605469 648.984375 388.226562 649.316406 387.746094 649.550781 C 387.269531 649.785156 386.730469 649.902344 386.136719 649.902344 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 394.238281 647.828125 C 394.238281 647.539062 394.121094 647.320312 393.882812 647.171875 C 393.648438 647.023438 393.257812 646.890625 392.710938 646.773438 C 392.164062 646.660156 391.707031 646.515625 391.339844 646.339844 C 390.539062 645.949219 390.136719 645.390625 390.136719 644.652344 C 390.136719 644.035156 390.398438 643.519531 390.917969 643.105469 C 391.4375 642.691406 392.097656 642.480469 392.902344 642.480469 C 393.757812 642.480469 394.449219 642.695312 394.976562 643.117188 C 395.5 643.542969 395.765625 644.089844 395.765625 644.765625 L 394.15625 644.765625 C 394.15625 644.457031 394.042969 644.199219 393.816406 643.992188 C 393.585938 643.789062 393.28125 643.6875 392.902344 643.6875 C 392.546875 643.6875 392.261719 643.769531 392.039062 643.929688 C 391.816406 644.09375 391.703125 644.3125 391.703125 644.585938 C 391.703125 644.832031 391.808594 645.023438 392.015625 645.160156 C 392.222656 645.296875 392.640625 645.433594 393.273438 645.574219 C 393.902344 645.714844 394.398438 645.878906 394.757812 646.070312 C 395.117188 646.261719 395.382812 646.492188 395.558594 646.761719 C 395.730469 647.03125 395.820312 647.355469 395.820312 647.742188 C 395.820312 648.386719 395.550781 648.90625 395.019531 649.304688 C 394.484375 649.703125 393.785156 649.902344 392.921875 649.902344 C 392.335938 649.902344 391.8125 649.796875 391.355469 649.585938 C 390.894531 649.375 390.539062 649.085938 390.28125 648.714844 C 390.027344 648.34375 389.898438 647.941406 389.898438 647.515625 L 391.460938 647.515625 C 391.480469 647.894531 391.625 648.1875 391.890625 648.390625 C 392.15625 648.597656 392.503906 648.699219 392.941406 648.699219 C 393.363281 648.699219 393.6875 648.617188 393.90625 648.460938 C 394.128906 648.296875 394.238281 648.085938 394.238281 647.828125 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 400.105469 643.773438 C 399.664062 643.773438 399.308594 643.925781 399.039062 644.234375 C 398.765625 644.542969 398.59375 644.972656 398.519531 645.527344 L 401.582031 645.527344 L 401.582031 645.40625 C 401.546875 644.867188 401.402344 644.460938 401.152344 644.183594 C 400.902344 643.910156 400.550781 643.773438 400.105469 643.773438 M 400.296875 649.902344 C 399.28125 649.902344 398.453125 649.582031 397.820312 648.941406 C 397.1875 648.300781 396.871094 647.445312 396.871094 646.378906 L 396.871094 646.179688 C 396.871094 645.464844 397.007812 644.828125 397.285156 644.265625 C 397.5625 643.703125 397.949219 643.265625 398.445312 642.953125 C 398.945312 642.640625 399.5 642.484375 400.113281 642.484375 C 401.085938 642.484375 401.839844 642.792969 402.371094 643.414062 C 402.902344 644.039062 403.167969 644.917969 403.167969 646.054688 L 403.167969 646.703125 L 398.492188 646.703125 C 398.542969 647.292969 398.738281 647.761719 399.085938 648.105469 C 399.429688 648.449219 399.867188 648.621094 400.390625 648.621094 C 401.128906 648.621094 401.726562 648.324219 402.1875 647.726562 L 403.054688 648.554688 C 402.769531 648.984375 402.386719 649.316406 401.910156 649.550781 C 401.429688 649.785156 400.894531 649.902344 400.296875 649.902344 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 405.992188 642.613281 L 406.039062 643.441406 C 406.570312 642.800781 407.265625 642.480469 408.125 642.480469 C 409.613281 642.480469 410.371094 643.335938 410.398438 645.042969 L 410.398438 649.769531 L 408.792969 649.769531 L 408.792969 645.136719 C 408.792969 644.679688 408.695312 644.34375 408.496094 644.125 C 408.300781 643.90625 407.980469 643.800781 407.535156 643.800781 C 406.886719 643.800781 406.402344 644.09375 406.085938 644.679688 L 406.085938 649.769531 L 404.480469 649.769531 L 404.480469 642.613281 Z M 405.992188 642.613281 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 414.074219 640.875 L 414.074219 642.613281 L 415.335938 642.613281 L 415.335938 643.804688 L 414.074219 643.804688 L 414.074219 647.800781 C 414.074219 648.074219 414.125 648.269531 414.234375 648.394531 C 414.34375 648.515625 414.535156 648.574219 414.8125 648.574219 C 415 648.574219 415.1875 648.554688 415.375 648.507812 L 415.375 649.753906 C 415.011719 649.851562 414.65625 649.902344 414.316406 649.902344 C 413.082031 649.902344 412.464844 649.222656 412.464844 647.859375 L 412.464844 643.804688 L 411.289062 643.804688 L 411.289062 642.613281 L 412.464844 642.613281 L 412.464844 640.875 Z M 414.074219 640.875 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 419.367188 643.773438 C 418.925781 643.773438 418.570312 643.925781 418.300781 644.234375 C 418.027344 644.542969 417.855469 644.972656 417.78125 645.527344 L 420.84375 645.527344 L 420.84375 645.40625 C 420.804688 644.867188 420.664062 644.460938 420.414062 644.183594 C 420.160156 643.910156 419.8125 643.773438 419.367188 643.773438 M 419.558594 649.902344 C 418.539062 649.902344 417.714844 649.582031 417.082031 648.941406 C 416.449219 648.300781 416.132812 647.445312 416.132812 646.378906 L 416.132812 646.179688 C 416.132812 645.464844 416.269531 644.828125 416.546875 644.265625 C 416.820312 643.703125 417.210938 643.265625 417.707031 642.953125 C 418.207031 642.640625 418.761719 642.484375 419.375 642.484375 C 420.347656 642.484375 421.101562 642.792969 421.632812 643.414062 C 422.164062 644.039062 422.429688 644.917969 422.429688 646.054688 L 422.429688 646.703125 L 417.753906 646.703125 C 417.800781 647.292969 418 647.761719 418.34375 648.105469 C 418.691406 648.449219 419.128906 648.621094 419.652344 648.621094 C 420.386719 648.621094 420.988281 648.324219 421.449219 647.726562 L 422.316406 648.554688 C 422.03125 648.984375 421.648438 649.316406 421.167969 649.550781 C 420.691406 649.785156 420.152344 649.902344 419.558594 649.902344 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 425.066406 646.28125 C 425.066406 647.007812 425.207031 647.574219 425.484375 647.980469 C 425.765625 648.390625 426.164062 648.59375 426.679688 648.59375 C 427.335938 648.59375 427.816406 648.300781 428.121094 647.714844 L 428.121094 644.660156 C 427.824219 644.085938 427.347656 643.800781 426.691406 643.800781 C 426.171875 643.800781 425.769531 644.003906 425.488281 644.417969 C 425.207031 644.832031 425.066406 645.449219 425.066406 646.28125 M 423.457031 646.140625 C 423.457031 645.039062 423.714844 644.152344 424.226562 643.484375 C 424.738281 642.816406 425.421875 642.480469 426.28125 642.480469 C 427.039062 642.480469 427.652344 642.746094 428.121094 643.277344 L 428.121094 639.613281 L 429.726562 639.613281 L 429.726562 649.769531 L 428.273438 649.769531 L 428.195312 649.03125 C 427.710938 649.613281 427.070312 649.902344 426.269531 649.902344 C 425.429688 649.902344 424.753906 649.566406 424.234375 648.890625 C 423.71875 648.214844 423.457031 647.300781 423.457031 646.140625 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 439.453125 646.128906 C 439.453125 645.351562 439.3125 644.769531 439.042969 644.382812 C 438.765625 643.992188 438.371094 643.800781 437.851562 643.800781 C 437.152344 643.800781 436.664062 644.105469 436.382812 644.710938 L 436.382812 647.660156 C 436.667969 648.28125 437.164062 648.59375 437.863281 648.59375 C 438.367188 648.59375 438.753906 648.40625 439.027344 648.03125 C 439.300781 647.65625 439.441406 647.089844 439.453125 646.332031 Z M 441.058594 646.265625 C 441.058594 647.378906 440.808594 648.261719 440.3125 648.917969 C 439.816406 649.574219 439.136719 649.902344 438.265625 649.902344 C 437.429688 649.902344 436.777344 649.601562 436.308594 648.996094 L 436.230469 649.773438 L 434.773438 649.773438 L 434.773438 639.613281 L 436.382812 639.613281 L 436.382812 643.304688 C 436.84375 642.757812 437.46875 642.480469 438.253906 642.480469 C 439.128906 642.480469 439.8125 642.808594 440.308594 643.453125 C 440.808594 644.105469 441.058594 645.011719 441.058594 646.175781 Z M 441.058594 646.265625 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 444.734375 647.46875 L 446.1875 642.617188 L 447.902344 642.617188 L 445.058594 650.855469 C 444.621094 652.058594 443.878906 652.660156 442.835938 652.660156 C 442.601562 652.660156 442.34375 652.621094 442.0625 652.542969 L 442.0625 651.292969 L 442.367188 651.3125 C 442.773438 651.3125 443.078125 651.238281 443.28125 651.089844 C 443.488281 650.945312 443.648438 650.695312 443.769531 650.347656 L 444 649.734375 L 441.488281 642.617188 L 443.21875 642.617188 Z M 444.734375 647.46875 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 89.835938 628.097656 C 90.050781 627.308594 90.195312 626.453125 90.195312 625.878906 C 90.195312 624.515625 89.476562 624.160156 87.6875 624.160156 L 78.523438 624.160156 L 74.085938 640.695312 L 82.75 640.695312 C 85.253906 640.695312 86.613281 639.980469 87.472656 636.757812 Z M 89.691406 648.570312 L 72.011719 648.570312 L 68.289062 662.460938 L 50.03125 662.460938 L 62.273438 616.644531 L 99.355469 616.644531 C 103.078125 616.644531 108.589844 618.003906 108.589844 624.160156 C 108.589844 625.234375 108.375 626.453125 108.019531 627.808594 L 105.585938 636.832031 C 103.152344 645.921875 95.707031 648.570312 89.691406 648.570312 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 143.105469 626.953125 C 143.175781 626.664062 143.246094 626.164062 143.246094 625.878906 C 143.246094 624.734375 142.53125 624.230469 141.097656 624.230469 L 131.863281 624.230469 L 129 635.039062 L 138.164062 635.039062 C 139.882812 635.039062 141.171875 634.109375 141.671875 632.179688 Z M 138.738281 645.921875 C 138.878906 645.421875 138.953125 644.992188 138.953125 644.632812 C 138.953125 643.203125 138.09375 642.34375 135.945312 642.34375 L 126.996094 642.34375 L 123.632812 654.871094 L 132.4375 654.871094 C 135.15625 654.871094 136.589844 653.867188 137.234375 651.433594 Z M 142.960938 662.460938 L 103.300781 662.460938 L 115.542969 616.644531 L 154.058594 616.644531 C 159.710938 616.644531 162.144531 618.71875 162.144531 622.726562 C 162.144531 623.945312 161.859375 625.378906 161.5 626.878906 L 160.425781 631.03125 C 159.710938 633.679688 157.492188 636.6875 155.773438 637.402344 C 156.917969 638.261719 157.992188 639.480469 157.992188 641.699219 C 157.992188 642.414062 157.851562 643.132812 157.636719 644.0625 L 155.417969 652.292969 C 153.769531 658.449219 149.90625 662.460938 142.960938 662.460938 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 167.09375 662.460938 C 161.722656 662.460938 159.503906 659.882812 159.503906 656.015625 C 159.503906 654.871094 159.71875 653.652344 160.078125 652.292969 L 166.878906 626.808594 C 168.453125 621.011719 172.460938 616.644531 179.335938 616.644531 L 206.464844 616.644531 L 204.460938 624.304688 L 189.789062 624.304688 C 187.640625 624.304688 186.277344 625.804688 185.707031 627.953125 L 183.84375 634.828125 L 198.949219 634.828125 L 196.875 642.558594 L 181.769531 642.558594 L 179.476562 651.363281 C 179.335938 651.863281 179.261719 652.367188 179.261719 652.722656 C 179.261719 654.15625 180.265625 654.800781 182.414062 654.800781 L 196.300781 654.800781 L 194.226562 662.460938 Z M 167.09375 662.460938 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 220.933594 662.460938 L 217.566406 654.800781 L 207.832031 662.460938 L 196.734375 662.460938 L 214.632812 648.285156 L 205.898438 628.8125 L 226.945312 628.8125 L 230.09375 635.972656 L 239.1875 628.8125 L 250.285156 628.8125 L 233.03125 642.488281 L 241.980469 662.460938 Z M 220.933594 662.460938 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 280.214844 637.976562 C 280.355469 637.546875 280.355469 637.117188 280.355469 636.832031 C 280.355469 635.828125 279.785156 635.398438 278.496094 635.398438 L 271.765625 635.398438 C 270.121094 635.398438 269.261719 636.117188 268.761719 637.976562 L 264.605469 653.296875 C 264.464844 653.726562 264.464844 654.15625 264.464844 654.441406 C 264.464844 655.445312 265.035156 655.875 266.324219 655.875 L 273.054688 655.875 C 274.703125 655.875 275.5625 655.15625 276.0625 653.296875 Z M 279.925781 662.460938 L 262.171875 662.460938 L 258.738281 675.203125 L 241.84375 675.203125 L 254.296875 628.8125 L 288.945312 628.8125 C 294.960938 628.8125 297.324219 631.390625 297.324219 635.398438 C 297.324219 636.542969 297.109375 637.90625 296.75 639.265625 L 293.3125 652.007812 C 291.667969 658.164062 287.65625 662.460938 279.925781 662.460938 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 330.546875 638.121094 C 330.691406 637.617188 330.761719 637.1875 330.761719 636.832031 C 330.761719 635.828125 330.1875 635.398438 328.683594 635.398438 L 321.671875 635.398438 C 319.808594 635.398438 319.019531 636.1875 318.519531 638.121094 L 314.511719 653.152344 C 314.367188 653.65625 314.296875 654.085938 314.296875 654.441406 C 314.296875 655.441406 314.871094 655.875 316.230469 655.875 L 323.246094 655.875 C 325.25 655.875 326.035156 655.085938 326.535156 653.152344 Z M 331.191406 662.460938 L 304.847656 662.460938 C 299.261719 662.460938 297.042969 660.742188 297.042969 657.019531 C 297.042969 655.730469 297.328125 654.15625 297.832031 652.292969 L 301.410156 638.976562 C 303.273438 631.964844 306.277344 628.8125 313.867188 628.8125 L 340.210938 628.8125 C 345.796875 628.8125 348.015625 630.53125 348.015625 634.253906 C 348.015625 635.542969 347.726562 637.117188 347.226562 638.976562 L 343.648438 652.292969 C 341.785156 659.308594 338.78125 662.460938 331.191406 662.460938 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 165.675781 685.730469 C 170.132812 684.210938 176.523438 681.074219 179.144531 679.824219 C 181.621094 678.644531 187.394531 675.910156 187.394531 675.910156 C 187.394531 675.910156 185.429688 674.230469 178.46875 677.457031 L 161.550781 674.929688 L 159.089844 675.738281 L 172.449219 680.34375 L 172.367188 680.367188 C 169.476562 681.636719 166.542969 682.839844 164.046875 683.714844 L 159.203125 681.4375 L 155.488281 681.523438 L 160.378906 684.613281 C 151.992188 686.800781 145.574219 686.714844 139.75 686.601562 C 114.257812 686.121094 93.769531 676.761719 94.007812 664.074219 C 94.070312 660.894531 95.445312 656.566406 97.839844 653.863281 C 93.183594 657.339844 90.226562 661.53125 90.34375 666.089844 C 90.726562 680.804688 114.511719 689.664062 138.671875 689.964844 C 141.640625 690 144.355469 689.917969 146.835938 689.742188 C 146.835938 689.742188 150.613281 689.605469 154.738281 688.78125 C 160.527344 687.628906 162.914062 686.671875 165.675781 685.730469 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 299.5 690.988281 L 287.433594 690.988281 L 287.433594 688.378906 L 292.992188 682.535156 C 294.363281 680.976562 295.046875 679.738281 295.046875 678.816406 C 295.046875 678.074219 294.882812 677.507812 294.558594 677.121094 C 294.234375 676.734375 293.765625 676.539062 293.148438 676.539062 C 292.539062 676.539062 292.042969 676.796875 291.664062 677.316406 C 291.28125 677.835938 291.09375 678.480469 291.09375 679.257812 L 287.078125 679.257812 C 287.078125 678.199219 287.34375 677.21875 287.875 676.320312 C 288.40625 675.421875 289.140625 674.71875 290.082031 674.210938 C 291.027344 673.707031 292.078125 673.453125 293.242188 673.453125 C 295.109375 673.453125 296.546875 673.882812 297.558594 674.746094 C 298.566406 675.609375 299.070312 676.847656 299.070312 678.464844 C 299.070312 679.144531 298.945312 679.804688 298.691406 680.453125 C 298.4375 681.097656 298.042969 681.773438 297.511719 682.480469 C 296.976562 683.191406 296.117188 684.136719 294.929688 685.324219 L 292.695312 687.902344 L 299.5 687.902344 Z M 299.5 690.988281 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 308.964844 680.257812 C 308.964844 679.011719 308.800781 678.085938 308.476562 677.472656 C 308.152344 676.859375 307.636719 676.550781 306.933594 676.550781 C 306.246094 676.550781 305.742188 676.835938 305.433594 677.40625 C 305.117188 677.976562 304.949219 678.839844 304.925781 679.992188 L 304.925781 684.410156 C 304.925781 685.699219 305.089844 686.644531 305.414062 687.242188 C 305.738281 687.839844 306.253906 688.140625 306.957031 688.140625 C 307.636719 688.140625 308.140625 687.847656 308.464844 687.265625 C 308.789062 686.683594 308.957031 685.773438 308.964844 684.53125 Z M 312.964844 683.925781 C 312.964844 686.261719 312.441406 688.0625 311.390625 689.328125 C 310.34375 690.59375 308.863281 691.226562 306.957031 691.226562 C 305.035156 691.226562 303.546875 690.589844 302.492188 689.316406 C 301.441406 688.039062 300.914062 686.242188 300.914062 683.925781 L 300.914062 680.765625 C 300.914062 678.429688 301.4375 676.628906 302.488281 675.363281 C 303.535156 674.097656 305.019531 673.464844 306.933594 673.464844 C 308.847656 673.464844 310.332031 674.101562 311.386719 675.375 C 312.4375 676.648438 312.964844 678.449219 312.964844 680.777344 Z M 312.964844 683.925781 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 326.71875 690.988281 L 314.65625 690.988281 L 314.65625 688.378906 L 320.210938 682.535156 C 321.582031 680.976562 322.265625 679.738281 322.265625 678.816406 C 322.265625 678.074219 322.101562 677.507812 321.78125 677.121094 C 321.453125 676.734375 320.984375 676.539062 320.367188 676.539062 C 319.757812 676.539062 319.261719 676.796875 318.882812 677.316406 C 318.5 677.835938 318.3125 678.480469 318.3125 679.257812 L 314.296875 679.257812 C 314.296875 678.199219 314.5625 677.21875 315.09375 676.320312 C 315.625 675.421875 316.359375 674.71875 317.300781 674.210938 C 318.246094 673.707031 319.296875 673.453125 320.460938 673.453125 C 322.328125 673.453125 323.765625 673.882812 324.777344 674.746094 C 325.785156 675.609375 326.289062 676.847656 326.289062 678.464844 C 326.289062 679.144531 326.164062 679.804688 325.910156 680.453125 C 325.65625 681.097656 325.261719 681.773438 324.730469 682.480469 C 324.195312 683.191406 323.335938 684.136719 322.148438 685.324219 L 319.914062 687.902344 L 326.71875 687.902344 Z M 326.71875 690.988281 "/>
-<path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 340.175781 675.839844 L 333.71875 690.988281 L 329.488281 690.988281 L 335.960938 676.789062 L 327.722656 676.789062 L 327.722656 673.699219 L 340.175781 673.699219 Z M 340.175781 675.839844 "/>
-</svg>
-</div>
-  <div><h1>Testimonial walk</h1><div class="sub">Show-floor interviews · March 10-11, 2027 · <span class="hash">#CruisingNewAltitudes</span></div></div>
-  <div class="prog" aria-live="polite">
-    <div><b id="pFilmed">0/12</b>must-gets filmed</div>
-    <div><b id="pBooked">0</b>slots booked</div>
-    <div><b id="pAll">0</b>total filmed</div>
-  </div>
-</div>
-
-<div class="app">
-  <div class="stage" id="stage">
-    <svg id="map" role="application" aria-label="Interactive PBExpo 2027 floor plan. Drag to pan, scroll or pinch to zoom."></svg>
-    <div class="zoom">
-      <button id="zin" aria-label="Zoom in">+</button>
-      <button id="zout" aria-label="Zoom out">&minus;</button>
-      <button id="zfit" class="sm" aria-label="Show whole floor">Fit</button>
+<div class="wrap">
+  <span class="tab">Marketing · Design</span>
+  <header>
+    <div>
+      <h1>PBExpo testimonial walk</h1>
+      <p class="sub">March 10-11, 2027 · Miami Beach Convention Center · 12 interviews over two days</p>
     </div>
-    <div class="tip" id="tip"></div>
-    <div class="hint" id="hint">Drag to move · scroll or pinch to zoom · tap any booth</div>
-  </div>
-
-  <aside class="side">
-    <div class="search">
-      <input id="q" type="search" placeholder="Find an exhibitor or booth number" autocomplete="off" aria-label="Find an exhibitor or booth number">
-      <div class="sugg" id="sugg" role="listbox"></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="View">
+        <button aria-pressed="true" data-view="map">Map</button>
+        <button aria-pressed="false" data-view="why">Why this route</button>
+        <button aria-pressed="false" data-view="kit">Interview kit</button>
+      </div>
+      <button class="btn" id="copyLink">Copy link</button>
     </div>
+  </header>
 
-    <div class="sec"><h3>Show on map</h3>
-      <div class="chips" id="layers">
-        <button class="chip" data-l="t1" aria-pressed="true"><i style="--c:#E8A800"></i>Must-gets</button>
-        <button class="chip" data-l="t2" aria-pressed="true"><i style="--c:#0064E8"></i>Backups</button>
-        <button class="chip" data-l="t3" aria-pressed="true"><i style="--c:#00C4E8"></i>Bonus</button>
-        <button class="chip" data-l="r1" aria-pressed="true">Day 1 route</button>
-        <button class="chip" data-l="r2" aria-pressed="true">Day 2 route</button>
+  <!-- MAP -->
+  <section id="view-map">
+    <div class="strip" aria-live="polite">
+      <div><b class="blue" id="pFilmed">0/12</b><span>must-gets filmed</span></div>
+      <div><b id="pBooked">0</b><span>slots booked</span></div>
+      <div><b id="pAll">0</b><span>total interviews filmed</span></div>
+      <div><b id="sEvery"></b><span>of the 12 at every PBExpo since 2023</span></div>
+    </div>
+    <div class="card mapcard">
+      <div class="stage" id="stage">
+        <svg id="map" role="application" aria-label="Interactive PBExpo 2027 floor plan. Drag to pan, scroll or pinch to zoom."></svg>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:#007FE9"></i>Day 1 must-get</span>
+          <span><i style="background:#6941C6"></i>Day 2 must-get</span>
+          <span><i style="background:#002857"></i>Backup</span>
+          <span><i style="background:#12B5A0"></i>Bonus</span>
+          <span><i style="background:#0E7A4E"></i>Filmed</span>
+        </div>
+        <div class="zoom">
+          <button id="zin" aria-label="Zoom in">+</button>
+          <button id="zout" aria-label="Zoom out">&minus;</button>
+          <button id="zfit" class="sm" aria-label="Show whole floor">Fit</button>
+        </div>
+        <div class="tip" id="tip"></div>
+        <div class="hint" id="hint">Drag to move · scroll or pinch to zoom · tap any booth</div>
+      </div>
+      <aside class="side">
+        <div class="search">
+          <input id="q" type="search" placeholder="Find an exhibitor or booth number" autocomplete="off" aria-label="Find an exhibitor or booth number">
+          <div class="sugg" id="sugg" role="listbox"></div>
+        </div>
+        <div class="sec"><span class="eyebrow">Show on map</span>
+          <div class="chips" id="layers">
+            <button class="chip" data-l="t1" aria-pressed="true"><i style="--c:#007FE9"></i>Must-gets</button>
+            <button class="chip" data-l="t2" aria-pressed="true"><i style="--c:#002857"></i>Backups</button>
+            <button class="chip" data-l="t3" aria-pressed="true"><i style="--c:#12B5A0"></i>Bonus</button>
+            <button class="chip" data-l="r1" aria-pressed="true">Day 1 route</button>
+            <button class="chip" data-l="r2" aria-pressed="true">Day 2 route</button>
+          </div>
+        </div>
+        <div class="sec"><span class="eyebrow">Walk the route</span>
+          <div class="player">
+            <button id="prev" aria-label="Previous stop">&lsaquo;</button>
+            <div class="ps" id="ps">Pick a day, then step through each stop</div>
+            <button id="next" aria-label="Next stop">&rsaquo;</button>
+          </div>
+          <div class="chips" style="margin-top:8px">
+            <button class="chip" id="pd1" aria-pressed="false"><i style="--c:#007FE9"></i>Day 1 · Wed</button>
+            <button class="chip" id="pd2" aria-pressed="false"><i style="--c:#6941C6"></i>Day 2 · Thu</button>
+          </div>
+        </div>
+        <div class="detail empty" id="detail">Tap a pin or any booth on the map, or search above.</div>
+        <div class="ltabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="d1">Day 1</button>
+          <button role="tab" aria-selected="false" data-tab="d2">Day 2</button>
+          <button role="tab" aria-selected="false" data-tab="t2">Backups</button>
+          <button role="tab" aria-selected="false" data-tab="t3">Bonus</button>
+        </div>
+        <div class="list" id="list" role="tabpanel"></div>
+        <button class="reset" id="reset">Clear statuses on this device</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="view-why" hidden>
+    <div class="answer">
+      <p>We film the exhibitors who keep coming back, because they're the best answer to "why come to PBExpo?" <span id="wLead"></span> Each day is one short loop from the entrance, with a backup a few booths from every stop.</p>
+      <small>Picked from all <span id="wN"></span> companies on the 2027 exhibitor list. Show history from PBExpo orders in Amelia, as of December 18, 2026.</small>
+    </div>
+    <div class="strip">
+      <div><b class="blue" id="wEvery"></b><span>must-gets at every PBExpo since 2023</span></div>
+      <div><b id="wWalk1"></b><span>Day 1 loop, walking</span></div>
+      <div><b id="wWalk2"></b><span>Day 2 loop, walking</span></div>
+      <div><b id="wNear"></b><span>farthest any stop is from its nearest backup</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="eyebrow">Who we picked</span>
+        <h2>Repeat exhibitors first</h2>
+        <p class="h2sub">The clips answer "why should I come?", so the people on camera are the ones who chose to come back.</p>
+        <ol class="crit">
+          <li><span><b>Most PBExpos since 2023.</b> Every company on the 2027 exhibitor list was ranked by how many of the five shows since 2023 it has booked. <span id="wPick5"></span></span></li>
+          <li><span><b>The rest from the four-time group</b> (<span id="wPool4"></span> companies), chosen for where they sit on the route: Aviation Plus, C&amp;L Aviation Group and Duncan Aviation.</span></li>
+          <li><span><b>A mix of voices.</b> Parts sellers, MRO shops, a pavilion sponsor (C&amp;L) and a software company (Pentagon 2000), so the reel doesn't sound like one person twelve times.</span></li>
+          <li><span><b>Two interviews per setup where we can.</b> Neighboring booths (JSSI and Alaris, Duncan and AeroKool) share one camera position.</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="eyebrow">The pool</span>
+        <h2>How many PBExpos each 2027 exhibitor has booked</h2>
+        <p class="h2sub">Shows since 2023, counting 2027. All twelve must-gets come from the two blue bars.</p>
+        <div id="hist"></div>
+        <p class="note">Order history in Amelia starts with the 2023 show, so a company at five of five may go back further.</p>
       </div>
     </div>
-
-    <div class="sec"><h3>Walk the route</h3>
-      <div class="player">
-        <button id="prev" aria-label="Previous stop">&lsaquo;</button>
-        <div class="ps" id="ps">Pick Day 1 or Day 2, then step through</div>
-        <button id="next" aria-label="Next stop">&rsaquo;</button>
+    <div class="card">
+      <span class="eyebrow">How the route runs</span>
+      <h2>One loop a day, starting at the show entrance</h2>
+      <p class="h2sub">Booth numbers climb from the entrance toward the back of the hall. Day 1 walks the west and center aisles (500s to 900s), Day 2 the center and east aisles (900s to 1200s). Six stops at about ten minutes each fits in a morning, before the aisles get busy.</p>
+      <div class="days" id="whyDays"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="eyebrow">If a stop falls through</span>
+        <h2>Backups and bonus stops</h2>
+        <ul class="out">
+          <li><b>12 backups</b>, <span id="wBk"></span>, placed so every must-get has one within <span id="wNear2"></span>. Tap a must-get on the map to see its nearest backups.</li>
+          <li><b>4 return visits</b>: HRD Aero, TeamGlobal, Aerocreeper and GoKlean were filmed in 2026 and are back. "What's changed since last year?" makes a strong follow-up clip.</li>
+          <li><b>Sponsors</b>: TeamGlobal (Career Runway) and FibreGlast (Charging Lounge). Check the Master Tracker, and credit the sponsorship if it comes up on camera.</li>
+          <li><b>Near home base</b>: Buffalo, Newco and Univar sit beside the PartsBase booth, good for gaps between loops.</li>
+        </ul>
       </div>
-      <div class="chips" style="margin-top:6px">
-        <button class="chip" id="pd1" aria-pressed="false">Day 1 · Wed</button>
-        <button class="chip" id="pd2" aria-pressed="false">Day 2 · Thu</button>
+      <div class="card">
+        <span class="eyebrow">Left out on purpose</span>
+        <h2>Not on the walk</h2>
+        <ul class="out">
+          <li><b>PartsBase and Inside PBExpo 2028.</b> Our own booths. Booth 1115 is where we send anyone who says they'll be back.</li>
+          <li><b>Government offices</b> (the USAF sourcing office and the NSA Cybersecurity Collaboration Center). Filming them would need their own public-affairs sign-off.</li>
+          <li><b>First-time exhibitors.</b> Good for a "why we came" angle later, but they can't speak to coming back.</li>
+        </ul>
       </div>
     </div>
-
-    <div class="detail empty" id="detail">Tap a pin or any booth on the map, or search above.</div>
-
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="d1">Day 1</button>
-      <button role="tab" aria-selected="false" data-tab="d2">Day 2</button>
-      <button role="tab" aria-selected="false" data-tab="t2">Backups</button>
-      <button role="tab" aria-selected="false" data-tab="t3">Bonus</button>
+    <div class="card">
+      <span class="eyebrow">Share it</span>
+      <h2>Send the why to the team</h2>
+      <p class="h2sub">A short version for a Teams chat, with a link straight to this view. Opening it takes a PartsBase sign-in. Edit the text before you copy if you like.</p>
+      <div class="share">
+        <button class="btn primary" id="copyTeams">Copy for Teams</button>
+        <button class="btn" id="copyWhyLink">Copy link to this view</button>
+        <span class="toast" id="toast" aria-live="polite"></span>
+      </div>
+      <textarea id="teamsText" aria-label="Message for Teams"></textarea>
     </div>
-    <div class="list" id="list" role="tabpanel"></div>
-    <button class="reset" id="reset">Clear statuses on this device</button>
-  </aside>
-</div>
+  </section>
 
-<div class="more">
-  <h2>What we ask</h2>
-  <p>Five questions, about three minutes a stop, cut to 30 to 60 seconds for social. Ask each person to repeat the question in their answer ("We keep coming back because...") so every clip stands on its own.</p>
-  <div class="qs">
-    <div class="q"><b>1</b><p>How many PBExpos has your team done, and what keeps bringing you back?</p><small>Lead with the show count. The panel lists their years.</small></div>
-    <div class="q"><b>2</b><p>What happens on this floor that doesn't happen over email or the phone?</p><small>Looking for face-to-face stories.</small></div>
-    <div class="q"><b>3</b><p>Tell us about a connection or deal that started at PBExpo.</p><small>Ask for a specific story, not a number.</small></div>
-    <div class="q"><b>4</b><p>Will we see you at PBExpo 2028?</p><small>If yes, offer a walk to Inside PBExpo 2028 at booth 1115.</small></div>
-    <div class="q"><b>5</b><p>Finish this sentence: "If you're on the fence about coming to PBExpo..."</p><small>This is the closing line for the reel.</small></div>
-    <div class="q"><b>+</b><p>For the 2026 returnees: what's changed for you since last year's show?</p><small>HRD Aero, TeamGlobal, Aerocreeper and GoKlean.</small></div>
-  </div>
+  <!-- KIT -->
+  <section id="view-kit" hidden>
+    <div class="card">
+      <span class="eyebrow">What we ask</span>
+      <h2>Five questions, about three minutes a stop</h2>
+      <p class="h2sub">Cut to 30 to 60 seconds for social. Ask each person to restate the question in their answer ("We keep coming back because...") so every clip stands on its own.</p>
+      <div class="qs">
+        <div class="q"><b>1</b><p>How many PBExpos has your team done, and what keeps bringing you back?</p><small>Lead with the show count. The map panel lists their years.</small></div>
+        <div class="q"><b>2</b><p>What happens on this floor that doesn't happen over email or the phone?</p><small>Looking for face-to-face stories.</small></div>
+        <div class="q"><b>3</b><p>Tell us about a connection or deal that started at PBExpo.</p><small>Ask for a specific story, not a number.</small></div>
+        <div class="q"><b>4</b><p>Will we see you at PBExpo 2028?</p><small>If yes, offer a walk to Inside PBExpo 2028 at booth 1115.</small></div>
+        <div class="q"><b>5</b><p>Finish this sentence: "If you're on the fence about coming to PBExpo..."</p><small>The closing line for the reel.</small></div>
+        <div class="q"><b>+</b><p>For the 2026 returnees: what's changed for you since last year's show?</p><small>HRD Aero, TeamGlobal, Aerocreeper and GoKlean.</small></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><span class="eyebrow">The weeks before</span><h2>Book it, don't walk up</h2><ol class="steps">
+        <li>Book a 10-minute slot with each must-get through their rep or exhibitor services, then mark it Booked on the map.</li>
+        <li>Confirm who will be on camera at each booth, and get a signed video release before filming.</li>
+        <li>Check the 2027 Master Tracker for C&amp;L, FibreGlast and TeamGlobal before crediting any sponsorship.</li>
+        <li>Refresh the show history on this page from Amelia in February.</li>
+      </ol></div>
+      <div class="card"><span class="eyebrow">On the floor</span><h2>Film early, log as you go</h2><ol class="steps">
+        <li>Shoot early in the day, before aisle traffic peaks, so booth staff can step away.</li>
+        <li>Frame the exhibitor's own signage behind them, with the PBExpo aisle visible.</li>
+        <li>Name each clip by booth, company and first name, for example 0937-MarchAviation-Name.</li>
+        <li>Mark each stop Filmed or Skipped, and pass 2028 rebooks to the PBExpo team the same day.</li>
+      </ol></div>
+    </div>
+  </section>
 
-  <h2>Before the doors open</h2>
-  <div class="cols">
-    <div><h3>The weeks before</h3><ol class="steps">
-      <li>Book a 10-minute slot with each must-get through their sales rep or exhibitor services. Don't count on walk-ups. Mark it Booked on the map.</li>
-      <li>Confirm who will be on camera at each booth, and get a signed video release before filming.</li>
-      <li>Check the 2027 Master Tracker for C&amp;L, FibreGlast and TeamGlobal. If a sponsorship is still theirs and comes up on camera, credit it in the post.</li>
-      <li>Refresh this page's exhibitor history from Amelia in February.</li>
-    </ol></div>
-    <div><h3>On the floor</h3><ol class="steps">
-      <li>Shoot early in the day, before aisle traffic peaks, so booth staff can step away.</li>
-      <li>Frame the exhibitor's own signage behind them, with the PBExpo aisle visible.</li>
-      <li>Name each clip by booth, company and first name, for example 0937-MarchAviation-Name.</li>
-      <li>Mark each stop Filmed or Skipped as you go, and pass 2028 rebooks to the PBExpo team the same day.</li>
-    </ol></div>
-  </div>
-
-  <div class="notes"><ul>
-    <li>Targets come from the 379 companies on the 2027 exhibitor list, matched to PBExpo orders in Amelia on December 18, 2026. The years shown are shows with a won PBExpo order. Order history starts with the 2023 show, so "every show since 2023" may undercount longer runs.</li>
-    <li>Statuses (Booked, Filmed, Skipped) are saved on this device only. They don't sync between crew phones yet.</li>
-    <li>Left out: PartsBase, the Inside PBExpo 2028 booth, and the government offices (USAF sourcing office, NSA), which need their own public-affairs approval.</li>
-    <li>The floor plan is a snapshot, and ON HOLD booths may change. Check the live event map before the show.</li>
-    <li>Clips cut for social are drafts until Marketing approves them. Posts carry no pricing.</li>
-  </ul></div>
+  <footer>
+    <ul>
+      <li>Statuses (Booked, Filmed, Skipped) are saved on this device only and don't sync between crew phones yet.</li>
+      <li>The floor plan is a snapshot, and booths on hold may change. Check the live event map before the show. Distances are measured on the plan and rounded.</li>
+      <li>Clips cut for social are drafts until Marketing approves them. Posts carry no pricing.</li>
+    </ul>
+  </footer>
 </div>
 
 <script>
 {
-const DATA = [{"n":"4D Technology Corporation: Onto Innovation","b":"1058","y":[2025,2026,2027],"x":440.5,"yp":485.3,"note":""},{"n":"71lbs, Inc.","b":"858","y":[2025],"x":293.6,"yp":485.3,"note":""},{"n":"A. K. O.","b":"1055","y":[2026],"x":485.5,"yp":530.3,"note":""},{"n":"ABTech","b":"1142","y":[2027],"x":507.5,"yp":688.3,"note":""},{"n":"Academy Aviation Maintenance Training","b":"527","y":[2026,2027],"x":135.6,"yp":890.3,"note":""},{"n":"Accessory Aero Group","b":"838","y":[2023,2025,2026,2027],"x":293.6,"yp":755.3,"note":"","t":2,"px":293.6,"py":755.3},{"n":"ACI Jet","b":"956","y":[2026,2027],"x":370.6,"yp":508.3,"note":""},{"n":"ACshares Aviation Group, LLC","b":"926","y":[2025,2026,2027],"x":370.6,"yp":890.3,"note":""},{"n":"Advanced Air of WPB","b":"1370","y":[2025,2026,2027],"x":642.5,"yp":328.3,"note":""},{"n":"AEG Fuels","b":"635","y":[2027],"x":203.6,"yp":800.3,"note":""},{"n":"Aero Branding","b":"713","y":[2027],"x":270.6,"yp":1070.3,"note":""},{"n":"Aero Law Center","b":"1122","y":[2025,2026],"x":507.5,"yp":935.3,"note":""},{"n":"Aero Pathways","b":"522","y":[2027],"x":90.6,"yp":935.3,"note":""},{"n":"Aerocreeper","b":"1123","y":[2027],"x":552.5,"yp":935.3,"note":"Filmed in 2026, though only the 2027 order is on record. Ask what has changed since last year.","t":3,"px":552.5,"py":935.3},{"n":"Aero-Dienst America","b":"971","y":[2027],"x":415.6,"yp":328.3,"note":""},{"n":"AeroDirect Inc.","b":"1156","y":[2027],"x":507.5,"yp":508.3,"note":""},{"n":"AeroED Inspection Services","b":"1239","y":[2026,2027],"x":620.5,"yp":755.3,"note":""},{"n":"AeroKeeper","b":"1022","y":[],"x":440.5,"yp":935.3,"note":""},{"n":"AeroKool Aviation Corporation","b":"1136","y":[2023,2024,2025,2026,2027],"x":507.5,"yp":778.3,"note":"","t":1,"px":507.5,"py":778.3,"d":2,"s":4},{"n":"Aeroluxe","b":"533","y":[2027],"x":135.6,"yp":823.3,"note":""},{"n":"Aeropol Aviation Services","b":"1154","y":[2025,2026,2027],"x":507.5,"yp":530.3,"note":""},{"n":"AeroTools Connection","b":"1246","y":[2024,2025,2026,2027],"x":575.5,"yp":643.3,"note":"","t":2,"px":575.5,"py":643.3},{"n":"Aeroumbral","b":"1081","y":[2027],"x":485.5,"yp":193.3,"note":""},{"n":"AGOL Worldwide - Time Critical Logistics","b":"1211","y":[2025,2026,2027],"x":620.5,"yp":1093.3,"note":""},{"n":"AGT Labs Inc.","b":"969","y":[2027],"x":415.6,"yp":350.3,"note":""},{"n":"Aim-Alco Supply & MEDCO","b":"1082","y":[2027],"x":440.5,"yp":170.3,"note":""},{"n":"AIquote by LogisticsMRO","b":"507","y":[2025,2026,2027],"x":135.6,"yp":1138.3,"note":""},{"n":"Air Quality Aviation","b":"622","y":[2026,2027],"x":158.6,"yp":935.3,"note":""},{"n":"Air Transport Components Group","b":"660","y":[2027],"x":158.6,"yp":463.3,"note":""},{"n":"Aircraft Component Services, Inc.","b":"547","y":[2027],"x":135.6,"yp":643.3,"note":""},{"n":"Aircraft Interiors Unlimited","b":"1064","y":[2026,2027],"x":440.5,"yp":395.3,"note":""},{"n":"Aircraft Parts Distribution, Inc.","b":"1051","y":[2025,2026,2027],"x":485.5,"yp":598.3,"note":""},{"n":"Aircraft Parts Solutions","b":"548","y":[2026,2027],"x":90.6,"yp":620.3,"note":""},{"n":"Aircraft Parts Store","b":"761","y":[2026,2027],"x":270.6,"yp":463.3,"note":""},{"n":"Aircraft Spruce & Specialty","b":"562","y":[2027],"x":90.6,"yp":440.3,"note":""},{"n":"Aircraft Trading, Inc.","b":"1259","y":[2025,2026,2027],"x":620.5,"yp":485.3,"note":""},{"n":"Airline MRO Parts","b":"955","y":[2025,2026,2027],"x":415.6,"yp":530.3,"note":""},{"n":"AIRSPACE","b":"855","y":[2026,2027],"x":348.6,"yp":530.3,"note":""},{"n":"AirTera","b":"669","y":[2027],"x":203.6,"yp":350.3,"note":""},{"n":"Airtrek Robotics","b":"1340","y":[2026],"x":642.5,"yp":710.3,"note":""},{"n":"Alabama Aerospace","b":"749","y":[2026],"x":270.6,"yp":620.3,"note":""},{"n":"Alaris Aerospace Systems, LLC","b":"922","y":[2023,2024,2025,2026,2027],"x":370.6,"yp":935.3,"note":"","t":1,"px":370.6,"py":935.3,"d":1,"s":6},{"n":"Alloy Precision Technologies","b":"513","y":[2027],"x":135.6,"yp":1067.5,"note":""},{"n":"Alpha Aircraft Systems","b":"1223","y":[2025,2026],"x":620.5,"yp":935.3,"note":""},{"n":"Altitude Parts LLC","b":"777","y":[2025,2026,2027],"x":270.6,"yp":238.3,"note":""},{"n":"Ambry Hill Technologies ERP & MRO Software","b":"740","y":[2024,2025,2026,2027],"x":225.6,"yp":710.3,"note":"","t":3,"px":225.6,"py":710.3},{"n":"Ameron, Ametek MRO","b":"714","y":[],"x":225.6,"yp":1048.3,"note":""},{"n":"AMI Metals Inc.-Aluminum Distributor & Value Add","b":"741","y":[2025,2026,2027],"x":270.6,"yp":710.3,"note":""},{"n":"Amtra Aero Component Solutions","b":"1363","y":[2027],"x":687.5,"yp":437.5,"note":""},{"n":"AOne Parts & Logistics, LLC","b":"572","y":[2026,2027],"x":90.6,"yp":305.3,"note":""},{"n":"ARC145","b":"510","y":[2026,2027],"x":90.6,"yp":1093.3,"note":""},{"n":"Ardleigh Minerals, Inc.","b":"646","y":[2027],"x":158.6,"yp":643.3,"note":""},{"n":"Atomic Industries","b":"1353","y":[2027],"x":687.5,"yp":575.3,"note":""},{"n":"AutoBuilders General Contracting Services","b":"659","y":[2027],"x":203.6,"yp":485.3,"note":""},{"n":"Autoform","b":"1250","y":[2027],"x":575.5,"yp":598.3,"note":""},{"n":"Autologue","b":"518","y":[2027],"x":90.6,"yp":1003.3,"note":""},{"n":"AVEMAR Group","b":"1077","y":[2023,2025,2026,2027],"x":485.5,"yp":260.3,"note":"","t":2,"px":485.5,"py":260.3},{"n":"Aviation Component Solutions","b":"865","y":[2025,2026,2027],"x":348.6,"yp":395.3,"note":""},{"n":"Aviation Plus Inc.","b":"754","y":[2024,2025,2026,2027],"x":225.6,"yp":530.3,"note":"","t":1,"px":225.6,"py":530.3,"d":1,"s":3},{"n":"Aviation Suppliers Association","b":"1029","y":[2025,2026],"x":485.5,"yp":868.3,"note":""},{"n":"Aviation Technology","b":"1049","y":[2025,2026,2027],"x":485.5,"yp":620.3,"note":""},{"n":"Avionic Instruments","b":"1276","y":[2027],"x":575.5,"yp":238.3,"note":""},{"n":"AvioTrade","b":"1263","y":[2025,2026,2027],"x":620.5,"yp":440.3,"note":""},{"n":"AvSight","b":"539","y":[2023,2024,2025],"x":135.6,"yp":755.3,"note":""},{"n":"Avstock Aero Assets Trading Dwc LLC","b":"664","y":[2027],"x":158.6,"yp":395.3,"note":""},{"n":"BATS – Business Aviation Techservices GmbH","b":"914","y":[2025,2026,2027],"x":370.6,"yp":1048.3,"note":""},{"n":"Bayco / KFA","b":"1076","y":[2025,2026,2027],"x":440.5,"yp":260.3,"note":""},{"n":"Bear Hyde LLC Kortechnik","b":"640","y":[2027],"x":158.6,"yp":710.3,"note":""},{"n":"Bella Terra Interior Solutions // Clean Armor Technology // Cuvo Lighting","b":"555","y":[2027],"x":137.5,"yp":527.8,"note":""},{"n":"Belmont Bank & Trust","b":"614","y":[2027],"x":158.6,"yp":1048.3,"note":""},{"n":"Big Top USA","b":"1009","y":[2027],"x":485.5,"yp":1115.3,"note":""},{"n":"Bird Management Solutions","b":"1106","y":[2026,2027],"x":507.5,"yp":1138.3,"note":""},{"n":"Black Mamba Safety","b":"834","y":[2026,2027],"x":293.6,"yp":800.3,"note":""},{"n":"Boltster","b":"910","y":[2027],"x":370.6,"yp":1093.3,"note":""},{"n":"Bridge Air","b":"1177","y":[2027],"x":552.5,"yp":238.3,"note":""},{"n":"BUELL AERO GROUP LLC","b":"744","y":[2027],"x":225.6,"yp":665.3,"note":""},{"n":"Buffalo Shrink Wrap","b":"1041","y":[2024,2025,2026,2027],"x":485.5,"yp":710.3,"note":"Right beside the PartsBase booth, so an easy grab.","t":3,"px":485.5,"py":710.3},{"n":"C&L Aviation Group","b":"823","y":[2023,2024,2025,2027],"x":348.6,"yp":935.3,"note":"Airline & Operators Pavilion sponsor. Verify on the Master Tracker and credit it if it comes up.","t":1,"px":340.6,"py":935.3,"d":1,"s":4},{"n":"CADDi","b":"1308","y":[2027],"x":642.5,"yp":1115.3,"note":""},{"n":"CAM Innovation","b":"1306","y":[2027],"x":642.5,"yp":1138.3,"note":""},{"n":"Carestream NDT","b":"1127","y":[2026,2027],"x":552.5,"yp":890.3,"note":""},{"n":"Castle Aviation","b":"626","y":[2027],"x":158.6,"yp":890.3,"note":""},{"n":"Century Fasteners Corp.","b":"647","y":[2027],"x":203.6,"yp":643.3,"note":""},{"n":"Certified Metal Finishing","b":"755","y":[2025,2026,2027],"x":270.6,"yp":530.3,"note":""},{"n":"Chrysallid Intelligenx Corporate Construct","b":"848","y":[2026,2027],"x":293.6,"yp":620.3,"note":""},{"n":"Cirium","b":"630","y":[],"x":158.6,"yp":845.3,"note":""},{"n":"City of Denton Economic - Development Council","b":"1323","y":[2027],"x":687.5,"yp":935.3,"note":""},{"n":"City of North Port","b":"1057","y":[2026,2027],"x":485.5,"yp":508.3,"note":""},{"n":"Clampco Products, Inc","b":"1311","y":[2027],"x":687.5,"yp":1093.3,"note":""},{"n":"Clean Sea LLC","b":"1375","y":[2027],"x":687.5,"yp":260.3,"note":""},{"n":"Cleaning Technologies Group","b":"1150","y":[2026,2027],"x":507.5,"yp":598.3,"note":""},{"n":"Clear Sky Aircraft Parts & Teardown","b":"1271","y":[2023,2024,2025,2026,2027],"x":620.5,"yp":328.3,"note":"","t":1,"px":620.5,"py":328.3,"d":2,"s":6},{"n":"CoachAir Aviation Intelligence","b":"1237","y":[2027],"x":620.5,"yp":778.3,"note":""},{"n":"Columbia Southern University","b":"612","y":[2024,2026,2027],"x":158.6,"yp":1070.3,"note":""},{"n":"Common Cyber","b":"1025","y":[2027],"x":485.5,"yp":913.3,"note":""},{"n":"Complete Contact ERP","b":"932","y":[],"x":370.6,"yp":823.3,"note":""},{"n":"Composite Inspection Consulting","b":"606","y":[2025,2026,2027],"x":158.6,"yp":1138.3,"note":""},{"n":"Conax Technologies","b":"1107","y":[2026,2027],"x":552.5,"yp":1138.3,"note":""},{"n":"Contender Aviation, Corp.","b":"671","y":[2026,2027],"x":203.6,"yp":328.3,"note":""},{"n":"Controller","b":"514","y":[2027],"x":90.6,"yp":1048.3,"note":""},{"n":"Corpay","b":"768","y":[2027],"x":225.6,"yp":350.3,"note":""},{"n":"Creative Safety Supply","b":"959","y":[2026,2027],"x":415.6,"yp":485.3,"note":""},{"n":"Crossroad Distributors","b":"1315","y":[2027],"x":687.5,"yp":1048.3,"note":""},{"n":"CRS JET SPARES","b":"638","y":[2023,2024,2025,2026,2027],"x":158.6,"yp":755.3,"note":"","t":1,"px":158.6,"py":755.3,"d":1,"s":2},{"n":"Cybersec Investments LLC","b":"1014","y":[2027],"x":440.5,"yp":1048.3,"note":""},{"n":"Czech Airlines Technics","b":"1261","y":[2026,2027],"x":620.5,"yp":463.3,"note":""},{"n":"DAC -EP LLC","b":"1273","y":[2026,2027],"x":620.5,"yp":305.3,"note":""},{"n":"Daes Group","b":"1024","y":[],"x":440.5,"yp":913.3,"note":""},{"n":"Dakota Air Parts International Inc.","b":"652","y":[2027],"x":158.6,"yp":575.3,"note":""},{"n":"DAS Aviation","b":"923","y":[2025,2026,2027],"x":415.6,"yp":935.3,"note":""},{"n":"Data Integrity Services","b":"813","y":[2026,2027],"x":348.6,"yp":1070.3,"note":""},{"n":"DEliteUSA Inc.","b":"668","y":[2027],"x":158.6,"yp":350.3,"note":""},{"n":"Delmaco Manufacturing","b":"1143","y":[2026,2027],"x":552.5,"yp":688.3,"note":""},{"n":"DGM FLORIDA LLC","b":"1141","y":[2025,2027],"x":552.5,"yp":707.5,"note":""},{"n":"Diversified Aviation","b":"1012","y":[],"x":440.5,"yp":1070.3,"note":""},{"n":"DNV","b":"1019","y":[2026,2027],"x":485.5,"yp":1003.3,"note":""},{"n":"Dodson International Parts Inc.","b":"1146","y":[2026,2027],"x":507.5,"yp":643.3,"note":""},{"n":"DTX Aerospace","b":"965","y":[2026,2027],"x":415.6,"yp":395.3,"note":""},{"n":"Duncan Aviation","b":"1039","y":[2024,2025,2026,2027],"x":485.5,"yp":755.3,"note":"","t":1,"px":485.5,"py":755.3,"d":2,"s":3},{"n":"Dynajet Aviation","b":"541","y":[2027],"x":135.6,"yp":710.3,"note":""},{"n":"EASYFLYERS USA LOGISTICS INC.","b":"1054","y":[2025,2026,2027],"x":440.5,"yp":530.3,"note":""},{"n":"Effective Promos","b":"544","y":[2027],"x":90.6,"yp":665.3,"note":""},{"n":"Elgin USA","b":"1260","y":[2026,2027],"x":575.5,"yp":463.3,"note":""},{"n":"Elite Electric Products","b":"760","y":[2027],"x":225.6,"yp":463.3,"note":""},{"n":"Elliott Aviation","b":"515","y":[2027],"x":135.6,"yp":1048.3,"note":""},{"n":"Embry-Riddle Aeronautical University","b":"525","y":[2025,2026,2027],"x":135.6,"yp":913.3,"note":""},{"n":"Engine Management Specialist, LLC","b":"563","y":[2027],"x":135.6,"yp":440.3,"note":""},{"n":"EOLE Aero","b":"1325","y":[2027],"x":687.5,"yp":913.3,"note":""},{"n":"Eppco Enterprises","b":"1017","y":[2026,2027],"x":485.5,"yp":1025.3,"note":""},{"n":"Everglades University","b":"613","y":[2026,2027],"x":203.6,"yp":1070.3,"note":""},{"n":"FACC","b":"1206","y":[2027],"x":575.5,"yp":1138.3,"note":""},{"n":"Fairhope Aerospace","b":"875","y":[2025,2026,2027],"x":348.6,"yp":260.3,"note":""},{"n":"FARO Creaform","b":"807","y":[],"x":348.6,"yp":1138.3,"note":""},{"n":"Fastenal","b":"636","y":[2027],"x":158.6,"yp":778.3,"note":""},{"n":"Fastening Systems International, Inc.","b":"521","y":[2027],"x":135.6,"yp":977.5,"note":""},{"n":"FEAM","b":"632","y":[2027],"x":158.6,"yp":823.3,"note":""},{"n":"FibreGlast Development","b":"523","y":[2025,2026,2027],"x":135.6,"yp":935.3,"note":"Charging Lounge sponsor. Verify on the Master Tracker and credit it if named.","t":3,"px":135.6,"py":935.3},{"n":"Fieldtech Avionics & Instruments","b":"639","y":[2025,2026,2027],"x":203.6,"yp":755.3,"note":""},{"n":"Finishing RX, LLC & ALMCO","b":"550","y":[2027],"x":90.6,"yp":598.3,"note":""},{"n":"Fire Rover","b":"1130","y":[2027],"x":507.5,"yp":845.3,"note":""},{"n":"Firetrol Protection Systems","b":"861","y":[2026,2027],"x":350.5,"yp":462.7,"note":""},{"n":"First Search / Stable Ascent","b":"917","y":[2025,2026,2027],"x":415.6,"yp":1025.3,"note":""},{"n":"FirstKem LLC","b":"806","y":[2026,2027],"x":293.6,"yp":1138.3,"note":""},{"n":"FlexDecks Inc.","b":"964","y":[2026,2027],"x":370.6,"yp":395.3,"note":""},{"n":"Fly Dynamics Solutions","b":"1327","y":[2027],"x":687.5,"yp":890.3,"note":""},{"n":"Fortify Building Solutions","b":"655","y":[],"x":203.6,"yp":530.3,"note":""},{"n":"Fortress Abrasive Blast Systems","b":"1312","y":[2027],"x":642.5,"yp":1070.3,"note":""},{"n":"FTAir","b":"549","y":[2026,2027],"x":135.6,"yp":620.3,"note":""},{"n":"Fuze Logistics Services, Inc.","b":"624","y":[2027],"x":158.6,"yp":913.3,"note":""},{"n":"GA Telesis, LLC","b":"675","y":[2024,2025],"x":203.6,"yp":260.3,"note":""},{"n":"GAL Aerospace","b":"1160","y":[2025,2026,2027],"x":507.5,"yp":463.3,"note":""},{"n":"Gal Aerospace (Gal Aerostaff)","b":"422","y":[2025,2026,2027],"x":23.6,"yp":935.3,"note":""},{"n":"Galaxy International","b":"1140","y":[2026,2027],"x":507.5,"yp":710.3,"note":""},{"n":"General Electrodynamics Corporation","b":"763","y":[2027],"x":270.6,"yp":440.3,"note":""},{"n":"Glass Aero","b":"1176","y":[2023,2024,2025,2026],"x":507.5,"yp":260.3,"note":"On the 2027 floor plan, but no won 2027 PBExpo order yet. Confirm before the show.","t":2,"px":507.5,"py":260.3},{"n":"Global Mena Aerospace","b":"1360","y":[2027],"x":642.5,"yp":463.3,"note":""},{"n":"Goflight AI","b":"1336","y":[2027],"x":642.5,"yp":778.3,"note":""},{"n":"GoKlean Products","b":"1262","y":[2025,2026,2027],"x":575.5,"yp":440.3,"note":"Filmed in 2026. Ask what has changed since last year.","t":3,"px":575.5,"py":440.3},{"n":"Gorilla Mill","b":"1224","y":[2027],"x":575.5,"yp":913.3,"note":""},{"n":"Graymills","b":"1033","y":[2026,2027],"x":485.5,"yp":823.3,"note":""},{"n":"GreenBridge Capital","b":"1147","y":[2027],"x":552.5,"yp":643.3,"note":""},{"n":"Greenleaf Corporation","b":"915","y":[2027],"x":415.6,"yp":1048.3,"note":""},{"n":"GUYDLOGISTICS","b":"1307","y":[2026,2027],"x":687.5,"yp":1138.3,"note":""},{"n":"H3R Aviation, Inc","b":"927","y":[2026],"x":415.6,"yp":890.3,"note":""},{"n":"Habco MRO","b":"975","y":[2025,2027],"x":415.6,"yp":257.5,"note":""},{"n":"HALL Technical Products and Design, LLC.","b":"1347","y":[],"x":687.5,"yp":643.3,"note":""},{"n":"Hangsterfer's Laboratories, Inc.","b":"607","y":[2026,2027],"x":205.5,"yp":1137.7,"note":""},{"n":"Harmoni Solution, Inc.","b":"707","y":[2026,2027],"x":270.6,"yp":1138.3,"note":""},{"n":"Haskell","b":"912","y":[2027],"x":370.6,"yp":1070.3,"note":""},{"n":"Heatcon Composite Systems","b":"966","y":[2027],"x":370.6,"yp":373.3,"note":""},{"n":"Heatshrink","b":"1373","y":[2027],"x":687.5,"yp":305.3,"note":""},{"n":"Helicopter Spares, Inc.","b":"610","y":[2027],"x":158.6,"yp":1093.3,"note":""},{"n":"HEMERA Aerospace","b":"775","y":[2027],"x":270.6,"yp":260.3,"note":""},{"n":"HEMO Cleaning Systems USA Inc.","b":"1319","y":[2027],"x":687.5,"yp":1003.3,"note":""},{"n":"Herber Aircraft Service","b":"733","y":[2025,2026,2027],"x":270.6,"yp":823.3,"note":""},{"n":"HERMLE","b":"734","y":[2027],"x":225.6,"yp":800.3,"note":""},{"n":"Hexagon Manufacturing Intelligence","b":"1155","y":[2026,2027],"x":552.5,"yp":530.3,"note":""},{"n":"HexArmor","b":"1337","y":[2027],"x":687.5,"yp":778.3,"note":""},{"n":"High Caliber Aerospace","b":"1137","y":[2026,2027],"x":552.5,"yp":778.3,"note":""},{"n":"Higher Standards Aerospace","b":"1322","y":[2023,2027],"x":642.5,"yp":935.3,"note":""},{"n":"Hop a Jet","b":"1235","y":[2027],"x":620.5,"yp":800.3,"note":""},{"n":"Horix Aerospace Ltd","b":"564","y":[2027],"x":90.6,"yp":395.3,"note":""},{"n":"Howco - Processor and distributor of high-performance alloys","b":"1112","y":[2027],"x":507.5,"yp":1070.3,"note":""},{"n":"HRD Aero Systems, Inc.","b":"742","y":[2026,2027],"x":225.6,"yp":688.3,"note":"Filmed in 2026. Ask what has changed since last year.","t":3,"px":225.6,"py":688.3},{"n":"Hydrasearch","b":"665","y":[2025,2026,2027],"x":203.6,"yp":395.3,"note":""},{"n":"HYTORC","b":"846","y":[2025,2026,2027],"x":293.6,"yp":643.3,"note":""},{"n":"ICCS Mexcio","b":"1365","y":[],"x":687.5,"yp":395.3,"note":""},{"n":"IHC LLC","b":"1159","y":[2027],"x":552.5,"yp":485.3,"note":""},{"n":"Impresa Corp.","b":"770","y":[2026,2027],"x":225.6,"yp":328.3,"note":""},{"n":"IMV America","b":"1374","y":[2027],"x":642.5,"yp":260.3,"note":""},{"n":"INAir Aviation Services","b":"1241","y":[2024,2025,2026,2027],"x":620.5,"yp":710.3,"note":"Order history is under INAir Legacy Avionics. Confirm it is the same company.","t":2,"px":620.5,"py":710.3},{"n":"INCERTEC","b":"1007","y":[2025,2026,2027],"x":485.5,"yp":1138.3,"note":""},{"n":"Incora","b":"1281","y":[2027],"x":620.5,"yp":193.3,"note":""},{"n":"Innovators Transportation LLC DBA Global Innovators Inc.","b":"876","y":[2027],"x":293.6,"yp":238.3,"note":""},{"n":"Inside PBExpo 2028","b":"1115","y":[],"x":555.0,"yp":1047.7,"note":""},{"n":"INSOCO","b":"634","y":[2027],"x":158.6,"yp":800.3,"note":""},{"n":"Inspection Arsenal","b":"1008","y":[2027],"x":440.5,"yp":1115.3,"note":""},{"n":"Inspire Aircraft Services","b":"1180","y":[],"x":507.5,"yp":193.3,"note":""},{"n":"International Fastener Expo","b":"1359","y":[],"x":687.5,"yp":485.3,"note":""},{"n":"International Synergy For Technical Services","b":"736","y":[2025,2026],"x":225.6,"yp":778.3,"note":""},{"n":"IP Displays","b":"751","y":[2027],"x":270.6,"yp":598.3,"note":""},{"n":"Iridium Manufacturing","b":"737","y":[2026,2027],"x":270.6,"yp":778.3,"note":""},{"n":"Ironfleet","b":"661","y":[2027],"x":203.6,"yp":463.3,"note":""},{"n":"Jackson Jet Center","b":"1013","y":[2025,2026,2027],"x":485.5,"yp":1070.3,"note":""},{"n":"JATA Travel Technology","b":"1078","y":[2027],"x":440.5,"yp":215.3,"note":""},{"n":"Jet Essentials","b":"818","y":[2026,2027],"x":293.6,"yp":1003.3,"note":""},{"n":"JinxQMS","b":"645","y":[2027],"x":203.6,"yp":665.3,"note":""},{"n":"John Greene Logistics & Transport Company","b":"862","y":[2025,2026,2027],"x":293.6,"yp":440.3,"note":""},{"n":"JSSI Parts & Engines","b":"924","y":[2023,2024,2025,2026,2027],"x":370.6,"yp":913.3,"note":"","t":1,"px":400.6,"py":913.3,"d":1,"s":5},{"n":"JT Aerospace LLC","b":"1068","y":[2026,2027],"x":440.5,"yp":350.3,"note":""},{"n":"KH Industries","b":"653","y":[2027],"x":203.6,"yp":575.3,"note":""},{"n":"Klinger IGI","b":"1258","y":[2027],"x":575.5,"yp":485.3,"note":""},{"n":"Kresco Solutions","b":"571","y":[2027],"x":135.6,"yp":328.3,"note":""},{"n":"Lake Country Avionics","b":"929","y":[2026,2027],"x":415.6,"yp":868.3,"note":""},{"n":"LastMile Delivery","b":"1026","y":[2027],"x":440.5,"yp":890.3,"note":""},{"n":"Lee Aerospace Inc.","b":"511","y":[2023,2024,2025,2026,2027],"x":135.6,"yp":1093.3,"note":"","t":1,"px":135.6,"py":1093.3,"d":1,"s":1},{"n":"Leonardo DRS","b":"424","y":[],"x":23.6,"yp":913.3,"note":""},{"n":"Liberty Partners","b":"512","y":[2027],"x":90.6,"yp":1070.3,"note":""},{"n":"lifeimaging","b":"520","y":[],"x":90.6,"yp":980.3,"note":""},{"n":"Logistic Specialties, Inc.","b":"976","y":[2027],"x":370.6,"yp":238.3,"note":""},{"n":"LPKF Laser & Electronics","b":"554","y":[2027],"x":90.6,"yp":530.3,"note":""},{"n":"Magido USA","b":"1131","y":[2027],"x":555.0,"yp":842.8,"note":""},{"n":"Mahr Metering Systems Corp.","b":"735","y":[2027],"x":270.6,"yp":800.3,"note":""},{"n":"March Aviation Inc.","b":"937","y":[2023,2024,2025,2026,2027],"x":417.5,"yp":777.7,"note":"","t":1,"px":417.5,"py":777.7,"d":2,"s":1},{"n":"Marposs","b":"1339","y":[2027],"x":687.5,"yp":755.3,"note":""},{"n":"Marvel Aviation Solutions","b":"1369","y":[2027],"x":687.5,"yp":350.3,"note":""},{"n":"MB Metal Technologies","b":"1111","y":[2026,2027],"x":552.5,"yp":1093.3,"note":""},{"n":"Meltric","b":"1108","y":[2027],"x":507.5,"yp":1115.3,"note":""},{"n":"Miami Dade College","b":"439","y":[2026,2027],"x":68.6,"yp":755.3,"note":""},{"n":"Mid-State Aerospace, Inc.","b":"873","y":[2024,2025,2026,2027],"x":348.6,"yp":305.3,"note":"","t":2,"px":348.6,"py":305.3},{"n":"Millennium International","b":"1275","y":[2025,2026,2027],"x":620.5,"yp":260.3,"note":""},{"n":"Mitchell Aircraft, LLC","b":"1162","y":[2023,2024,2025,2026,2027],"x":507.5,"yp":440.3,"note":"","t":1,"px":507.5,"py":440.3,"d":2,"s":5},{"n":"Mitutoyo","b":"575","y":[2027],"x":137.5,"yp":259.7,"note":""},{"n":"Modern Chemical Inc.","b":"1222","y":[2027],"x":575.5,"yp":935.3,"note":""},{"n":"MOHR Test and Measurement LLC","b":"957","y":[2025,2026,2027],"x":415.6,"yp":508.3,"note":""},{"n":"Monroe Aerospace","b":"869","y":[2027],"x":348.6,"yp":350.3,"note":""},{"n":"Motulus","b":"774","y":[2027],"x":225.6,"yp":260.3,"note":""},{"n":"MTW Aerospace, Inc","b":"712","y":[2026,2027],"x":225.6,"yp":1070.3,"note":""},{"n":"Mueller-Kueps LP","b":"1355","y":[2027],"x":687.5,"yp":530.3,"note":""},{"n":"Murphy and Nolan","b":"814","y":[2026,2027],"x":293.6,"yp":1048.3,"note":""},{"n":"National Aero Stands","b":"1001","y":[2027],"x":485.5,"yp":1216.3,"note":""},{"n":"Navigamo","b":"1110","y":[2027],"x":507.5,"yp":1093.3,"note":""},{"n":"NDT Quality Training Online","b":"531","y":[2026,2027],"x":135.6,"yp":845.3,"note":""},{"n":"Newco Inc","b":"1030","y":[2023,2024,2026,2027],"x":440.5,"yp":845.3,"note":"Near the PartsBase booth.","t":3,"px":440.5,"py":845.3},{"n":"Newcomb Spring Corp.","b":"1128","y":[2027],"x":507.5,"yp":868.3,"note":""},{"n":"Nexel","b":"1080","y":[2027],"x":440.5,"yp":193.3,"note":""},{"n":"NG Aviation Partners","b":"1278","y":[2027],"x":575.5,"yp":215.3,"note":""},{"n":"NovaStar","b":"930","y":[2027],"x":370.6,"yp":845.3,"note":""},{"n":"NSA Cybersecurity Collaboration Center (CCC)","b":"509","y":[2027],"x":135.6,"yp":1115.3,"note":""},{"n":"Oberg Industries","b":"1152","y":[2027],"x":507.5,"yp":575.3,"note":""},{"n":"Omni Aircraft Maintenance","b":"1247","y":[2027],"x":620.5,"yp":643.3,"note":""},{"n":"Opti-Blast","b":"620","y":[2025,2026,2027],"x":158.6,"yp":980.3,"note":""},{"n":"Pacific Air Industries","b":"1175","y":[2025,2026,2027],"x":552.5,"yp":260.3,"note":""},{"n":"Packaging Strategies, Inc.","b":"1118","y":[2025,2026,2027],"x":507.5,"yp":1003.3,"note":""},{"n":"Packaging Systems","b":"1213","y":[2026,2027],"x":620.5,"yp":1070.3,"note":""},{"n":"Pallet Trader","b":"1149","y":[2027],"x":552.5,"yp":620.3,"note":""},{"n":"PanoStat, LLC","b":"833","y":[2025,2026,2027],"x":348.6,"yp":823.3,"note":""},{"n":"Paragon Manufacturing","b":"750","y":[2027],"x":225.6,"yp":598.3,"note":""},{"n":"Parts Aviation Solutions LLC","b":"1226","y":[2026,2027],"x":575.5,"yp":890.3,"note":""},{"n":"PartsBase","b":"1042","y":[],"x":355.5,"yp":687.1,"note":""},{"n":"Pentagon 2000 Software","b":"1023","y":[2023,2024,2025,2026,2027],"x":485.5,"yp":932.5,"note":"Software vendor, a different angle from the parts sellers.","t":1,"px":485.5,"py":932.5,"d":2,"s":2},{"n":"Phoenix Aerospace Components","b":"1317","y":[2027],"x":687.5,"yp":1025.3,"note":""},{"n":"Phoenix Specialty MFG. Co.","b":"1313","y":[2026,2027],"x":687.5,"yp":1070.3,"note":""},{"n":"Pilgrim Harp","b":"756","y":[2027],"x":225.6,"yp":508.3,"note":""},{"n":"Pioneer Service","b":"1229","y":[2027],"x":620.5,"yp":868.3,"note":""},{"n":"Pivotal Manufacturing Inc.","b":"758","y":[2027],"x":225.6,"yp":485.3,"note":""},{"n":"Plane Part Solutions","b":"908","y":[2025],"x":370.6,"yp":1115.3,"note":""},{"n":"Platinum Sky Maintenance Partners LLC","b":"648","y":[2027],"x":158.6,"yp":620.3,"note":""},{"n":"PowerAeroSuites","b":"933","y":[2023,2025,2026,2027],"x":415.6,"yp":845.3,"note":"","t":2,"px":415.6,"py":845.3},{"n":"Prattville Turbine Engines","b":"1358","y":[2027],"x":642.5,"yp":485.3,"note":""},{"n":"Precise Aviation","b":"1158","y":[2026],"x":507.5,"yp":485.3,"note":""},{"n":"Precision Fabricating and Cleaning Company, Inc.","b":"1243","y":[2027],"x":620.5,"yp":688.3,"note":""},{"n":"Precision Measurement Inc.","b":"738","y":[2026,2027],"x":225.6,"yp":755.3,"note":""},{"n":"Precision Resource","b":"1210","y":[2027],"x":575.5,"yp":1093.3,"note":""},{"n":"Precitec, Inc.","b":"1279","y":[2027],"x":620.5,"yp":215.3,"note":""},{"n":"Proponent","b":"1070","y":[2026,2027],"x":440.5,"yp":328.3,"note":""},{"n":"QC Laboratories, Inc.","b":"815","y":[2026,2027],"x":348.6,"yp":1048.3,"note":""},{"n":"QT Aerospace","b":"961","y":[2026,2027],"x":415.6,"yp":463.3,"note":""},{"n":"Quaker Houghton","b":"1109","y":[2027],"x":552.5,"yp":1115.3,"note":""},{"n":"Qualified Technologies","b":"1126","y":[2025,2026,2027],"x":507.5,"yp":890.3,"note":""},{"n":"Quality Corporate Aircraft Services","b":"1037","y":[2026,2027],"x":485.5,"yp":778.3,"note":""},{"n":"R+L Global Logistics","b":"1011","y":[2027],"x":485.5,"yp":1093.3,"note":""},{"n":"RAF","b":"670","y":[],"x":158.6,"yp":328.3,"note":""},{"n":"RAM Aircraft LP","b":"445","y":[2027],"x":68.6,"yp":676.3,"note":""},{"n":"Ramp Communications","b":"1338","y":[2026,2027],"x":642.5,"yp":755.3,"note":""},{"n":"RCAL Products","b":"1031","y":[2026,2027],"x":485.5,"yp":845.3,"note":""},{"n":"Redline Aviation","b":"517","y":[2026,2027],"x":135.6,"yp":1025.3,"note":""},{"n":"Redline Chambers Inc","b":"1219","y":[2027],"x":620.5,"yp":1003.3,"note":""},{"n":"REL, Inc.","b":"1207","y":[2026,2027],"x":620.5,"yp":1138.3,"note":""},{"n":"Right Rudder Marketing","b":"616","y":[2027],"x":158.6,"yp":1025.3,"note":""},{"n":"Riken Construction & Design","b":"1061","y":[2026,2027],"x":485.5,"yp":463.3,"note":""},{"n":"Rim Alliance","b":"871","y":[2026,2027],"x":348.6,"yp":328.3,"note":""},{"n":"Rolled Alloys","b":"1309","y":[2027],"x":687.5,"yp":1115.3,"note":""},{"n":"Rotor Clip","b":"1020","y":[2025,2026,2027],"x":440.5,"yp":980.3,"note":""},{"n":"Safety Consultants","b":"508","y":[2027],"x":90.6,"yp":1115.3,"note":""},{"n":"Sahar Group, LLC","b":"974","y":[2024,2025,2026,2027],"x":370.6,"yp":260.3,"note":"","t":2,"px":370.6,"py":260.3},{"n":"Sales Patriot","b":"1255","y":[2025,2027],"x":620.5,"yp":530.3,"note":""},{"n":"Saywell International","b":"972","y":[2025,2026,2027],"x":370.6,"yp":305.3,"note":""},{"n":"Schrager Hampson Aviation Insurance Agency, LLC","b":"711","y":[2027],"x":270.6,"yp":1093.3,"note":""},{"n":"Sciemetric Instruments","b":"1236","y":[2026,2027],"x":575.5,"yp":778.3,"note":""},{"n":"SEAL Aero Parts","b":"907","y":[2024,2025,2026,2027],"x":415.6,"yp":1138.3,"note":"Also listed at booth 423 as SEAL Aviation.","t":2,"px":415.6,"py":1138.3},{"n":"SEAL Aviation","b":"423","y":[],"x":68.6,"yp":935.3,"note":""},{"n":"Serfilco","b":"1253","y":[],"x":620.5,"yp":575.3,"note":""},{"n":"SGS North America","b":"721","y":[2026,2027],"x":270.6,"yp":980.3,"note":""},{"n":"Sharp Promo","b":"506","y":[2025,2026,2027],"x":90.6,"yp":1138.3,"note":""},{"n":"Shield Technologies/Envelop Protective Covers","b":"753","y":[2025,2026,2027],"x":270.6,"yp":575.3,"note":""},{"n":"SIC Marking","b":"1018","y":[2025,2026,2027],"x":440.5,"yp":1003.3,"note":""},{"n":"Simpson Aerospace Services","b":"540","y":[2027],"x":90.6,"yp":710.3,"note":""},{"n":"Sinex Solutions","b":"809","y":[2027],"x":348.6,"yp":1115.3,"note":""},{"n":"Sky Mart, a GracoRoberts Company","b":"565","y":[2023,2026,2027],"x":135.6,"yp":395.3,"note":""},{"n":"Skyservice","b":"1163","y":[2025,2026,2027],"x":552.5,"yp":440.3,"note":""},{"n":"Smiths MRO","b":"558","y":[],"x":90.6,"yp":485.3,"note":""},{"n":"SMR Technologies","b":"1114","y":[2027],"x":507.5,"yp":1048.3,"note":""},{"n":"Sonic Tools LP","b":"816","y":[2027],"x":293.6,"yp":1025.3,"note":""},{"n":"Southwind Aviation","b":"633","y":[2025,2026,2027],"x":203.6,"yp":823.3,"note":""},{"n":"Spaero","b":"619","y":[2027],"x":205.5,"yp":1002.7,"note":""},{"n":"Splendore Aviation","b":"970","y":[2027],"x":370.6,"yp":328.3,"note":""},{"n":"STATZ Corporation","b":"1354","y":[2027],"x":642.5,"yp":530.3,"note":""},{"n":"Staub Precision Machine Inc.","b":"651","y":[],"x":203.6,"yp":598.3,"note":""},{"n":"Strategic Alternate Sourcing Program Office, USAF","b":"608","y":[2023,2025,2026,2027],"x":158.6,"yp":1115.3,"note":""},{"n":"Stratos Stations","b":"747","y":[2027],"x":270.6,"yp":643.3,"note":""},{"n":"Stükerjürgen Aerospace Composites GmbH & Co. KG","b":"739","y":[2026,2027],"x":270.6,"yp":755.3,"note":""},{"n":"SV Tronics","b":"762","y":[2027],"x":225.6,"yp":440.3,"note":""},{"n":"Taber Industries","b":"1227","y":[2026,2027],"x":620.5,"yp":890.3,"note":""},{"n":"Team Torque Inc.","b":"1124","y":[2027],"x":507.5,"yp":913.3,"note":""},{"n":"Team Worldwide Global Logistics Solutions","b":"967","y":[2027],"x":415.6,"yp":373.3,"note":""},{"n":"TeamGlobal","b":"860","y":[2025,2026,2027],"x":293.6,"yp":463.3,"note":"Filmed in 2026, and the Career Runway sponsor. Ask what has changed since last year.","t":3,"px":293.6,"py":463.3},{"n":"Tennessee Aircraft Company","b":"1314","y":[2025,2026,2027],"x":642.5,"yp":1048.3,"note":""},{"n":"Terre Haute Regional Airport","b":"810","y":[2027],"x":293.6,"yp":1104.3,"note":""},{"n":"Tes Service","b":"819","y":[2024,2025,2026,2027],"x":350.5,"yp":1002.7,"note":"Order history is under TES Parts. Confirm it is the same company.","t":2,"px":350.5,"py":1002.7},{"n":"Teslong","b":"1209","y":[2027],"x":620.5,"yp":1115.3,"note":""},{"n":"Test Products International","b":"954","y":[2026],"x":370.6,"yp":530.3,"note":""},{"n":"Textron Aviation","b":"764","y":[2026,2027],"x":225.6,"yp":395.3,"note":""},{"n":"The Blackhawk Group","b":"667","y":[],"x":203.6,"yp":373.3,"note":""},{"n":"Thnks","b":"1321","y":[2027],"x":687.5,"yp":980.3,"note":""},{"n":"Thrust Tech Accessories, Inc.","b":"856","y":[2026,2027],"x":293.6,"yp":508.3,"note":""},{"n":"TIC Aerospace","b":"1060","y":[2024,2025,2026,2027],"x":440.5,"yp":463.3,"note":"","t":2,"px":440.5,"py":463.3},{"n":"TJ4 QMS Solutions LLC","b":"717","y":[2027],"x":270.6,"yp":1025.3,"note":""},{"n":"Tool Testing Lab","b":"543","y":[2027],"x":135.6,"yp":688.3,"note":""},{"n":"Tower Metalworking Fluids","b":"911","y":[2027],"x":415.6,"yp":1115.3,"note":""},{"n":"TPC","b":"1238","y":[],"x":575.5,"yp":755.3,"note":""},{"n":"Training Tracker®","b":"1066","y":[2025,2026,2027],"x":440.5,"yp":373.3,"note":""},{"n":"Trepanning Specialties","b":"811","y":[2027],"x":348.6,"yp":1093.3,"note":""},{"n":"TriMech","b":"1242","y":[2027],"x":575.5,"yp":688.3,"note":""},{"n":"TUV Rheinland","b":"913","y":[2027],"x":415.6,"yp":1070.3,"note":""},{"n":"TWG/RequestOptix","b":"837","y":[],"x":350.5,"yp":777.7,"note":""},{"n":"UB Recovery","b":"615","y":[2026,2027],"x":203.6,"yp":1048.3,"note":""},{"n":"U-Blast Stencil","b":"618","y":[2025,2026,2027],"x":158.6,"yp":1003.3,"note":""},{"n":"Unipak Aviation","b":"812","y":[2026,2027],"x":293.6,"yp":1070.3,"note":""},{"n":"Univar Solutions","b":"1032","y":[2024,2025,2026,2027],"x":440.5,"yp":823.3,"note":"Near the PartsBase booth.","t":3,"px":440.5,"py":823.3},{"n":"UniWest","b":"1006","y":[2026,2027],"x":440.5,"yp":1138.3,"note":""},{"n":"V1 Aircraft Detailing","b":"537","y":[2027],"x":135.6,"yp":778.3,"note":""},{"n":"Vantage Specialty Chemicals","b":"1362","y":[],"x":642.5,"yp":440.3,"note":""},{"n":"Vector Climate","b":"906","y":[2025,2026,2027],"x":370.6,"yp":1138.3,"note":""},{"n":"Veloture Development Group","b":"1248","y":[2027],"x":575.5,"yp":620.3,"note":""},{"n":"VEM Tooling","b":"1318","y":[],"x":642.5,"yp":1003.3,"note":""},{"n":"Vensure HR","b":"745","y":[2027],"x":270.6,"yp":665.3,"note":""},{"n":"Veteran Commercial Cleaning, LLC","b":"829","y":[2026,2027],"x":348.6,"yp":868.3,"note":""},{"n":"ViewTech Borescopes","b":"538","y":[2027],"x":90.6,"yp":755.3,"note":""},{"n":"Vision Aero","b":"1132","y":[2026,2027],"x":507.5,"yp":823.3,"note":""},{"n":"Vitrek","b":"1125","y":[2027],"x":552.5,"yp":913.3,"note":""},{"n":"VSE Aviation","b":"842","y":[2026,2027],"x":293.6,"yp":710.3,"note":""},{"n":"W. S. Wilson Corporation","b":"663","y":[2024,2025,2026,2027],"x":203.6,"yp":440.3,"note":"","t":2,"px":203.6,"py":440.3},{"n":"WAS TURBINE CENTER","b":"1256","y":[2027],"x":575.5,"yp":530.3,"note":""},{"n":"West Coast Governor Service","b":"867","y":[2027],"x":348.6,"yp":373.3,"note":""},{"n":"Whelen Aerospace Technologies","b":"857","y":[2024,2026],"x":348.6,"yp":508.3,"note":""},{"n":"Wing Aerospace Technologies LLC","b":"715","y":[2027],"x":270.6,"yp":1048.3,"note":""},{"n":"WN Global","b":"1372","y":[2027],"x":642.5,"yp":305.3,"note":""},{"n":"Woodshippingcrates.com","b":"641","y":[2026,2027],"x":203.6,"yp":710.3,"note":""},{"n":"Wyandotte Industries","b":"519","y":[2027],"x":135.6,"yp":1003.3,"note":""},{"n":"X5 Company","b":"1349","y":[2027],"x":687.5,"yp":620.3,"note":""},{"n":"XAero","b":"1231","y":[2027],"x":620.5,"yp":845.3,"note":""},{"n":"Xstreamline Solutions","b":"1027","y":[2025,2026,2027],"x":485.5,"yp":890.3,"note":""},{"n":"Yarde Metals, Inc.","b":"719","y":[2027],"x":270.6,"yp":1003.3,"note":""},{"n":"YG Aero - Yellow Green Aerospace, Inc.","b":"561","y":[2026],"x":135.6,"yp":463.3,"note":""},{"n":"Yokohama Aerospace America, Inc.","b":"874","y":[2027],"x":293.6,"yp":260.3,"note":""},{"n":"Zeman Tool And Manufacturing Co, Inc.","b":"832","y":[2025,2026,2027],"x":293.6,"yp":823.3,"note":""},{"n":"Zendex Tool/GoJak","b":"1346","y":[2027],"x":642.5,"yp":643.3,"note":""},{"n":"Zenith Aviation","b":"757","y":[2027],"x":270.6,"yp":508.3,"note":""}];
+const DATA = [{"n":"4D Technology Corporation: Onto Innovation","b":"1058","y":[2025,2026,2027],"x":440.5,"yp":485.3,"note":""},{"n":"71lbs, Inc.","b":"858","y":[2025],"x":293.6,"yp":485.3,"note":""},{"n":"A. K. O.","b":"1055","y":[2026],"x":485.5,"yp":530.3,"note":""},{"n":"ABTech","b":"1142","y":[2027],"x":507.5,"yp":688.3,"note":""},{"n":"Academy Aviation Maintenance Training","b":"527","y":[2026,2027],"x":135.6,"yp":890.3,"note":""},{"n":"Accessory Aero Group","b":"838","y":[2023,2025,2026,2027],"x":293.6,"yp":755.3,"note":"","t":2,"px":293.6,"py":755.3},{"n":"ACI Jet","b":"956","y":[2026,2027],"x":370.6,"yp":508.3,"note":""},{"n":"ACshares Aviation Group, LLC","b":"926","y":[2025,2026,2027],"x":370.6,"yp":890.3,"note":""},{"n":"Advanced Air of WPB","b":"1370","y":[2025,2026,2027],"x":642.5,"yp":328.3,"note":""},{"n":"AEG Fuels","b":"635","y":[2027],"x":203.6,"yp":800.3,"note":""},{"n":"Aero Branding","b":"713","y":[2027],"x":270.6,"yp":1070.3,"note":""},{"n":"Aero Law Center","b":"1122","y":[2025,2026],"x":507.5,"yp":935.3,"note":""},{"n":"Aero Pathways","b":"522","y":[2027],"x":90.6,"yp":935.3,"note":""},{"n":"Aerocreeper","b":"1123","y":[2027],"x":552.5,"yp":935.3,"note":"Filmed in 2026, though only the 2027 order is on record. Ask what has changed since last year.","t":3,"px":552.5,"py":935.3},{"n":"Aero-Dienst America","b":"971","y":[2027],"x":415.6,"yp":328.3,"note":""},{"n":"AeroDirect Inc.","b":"1156","y":[2027],"x":507.5,"yp":508.3,"note":""},{"n":"AeroED Inspection Services","b":"1239","y":[2026,2027],"x":620.5,"yp":755.3,"note":""},{"n":"AeroKeeper","b":"1022","y":[],"x":440.5,"yp":935.3,"note":""},{"n":"AeroKool Aviation Corporation","b":"1136","y":[2023,2024,2025,2026,2027],"x":507.5,"yp":778.3,"note":"","t":1,"px":507.5,"py":778.3,"d":2,"s":4,"why":"At every PBExpo since 2023 (5 of 5). Shares a stop with Duncan Aviation (1039)."},{"n":"Aeroluxe","b":"533","y":[2027],"x":135.6,"yp":823.3,"note":""},{"n":"Aeropol Aviation Services","b":"1154","y":[2025,2026,2027],"x":507.5,"yp":530.3,"note":""},{"n":"AeroTools Connection","b":"1246","y":[2024,2025,2026,2027],"x":575.5,"yp":643.3,"note":"","t":2,"px":575.5,"py":643.3},{"n":"Aeroumbral","b":"1081","y":[2027],"x":485.5,"yp":193.3,"note":""},{"n":"AGOL Worldwide - Time Critical Logistics","b":"1211","y":[2025,2026,2027],"x":620.5,"yp":1093.3,"note":""},{"n":"AGT Labs Inc.","b":"969","y":[2027],"x":415.6,"yp":350.3,"note":""},{"n":"Aim-Alco Supply & MEDCO","b":"1082","y":[2027],"x":440.5,"yp":170.3,"note":""},{"n":"AIquote by LogisticsMRO","b":"507","y":[2025,2026,2027],"x":135.6,"yp":1138.3,"note":""},{"n":"Air Quality Aviation","b":"622","y":[2026,2027],"x":158.6,"yp":935.3,"note":""},{"n":"Air Transport Components Group","b":"660","y":[2027],"x":158.6,"yp":463.3,"note":""},{"n":"Aircraft Component Services, Inc.","b":"547","y":[2027],"x":135.6,"yp":643.3,"note":""},{"n":"Aircraft Interiors Unlimited","b":"1064","y":[2026,2027],"x":440.5,"yp":395.3,"note":""},{"n":"Aircraft Parts Distribution, Inc.","b":"1051","y":[2025,2026,2027],"x":485.5,"yp":598.3,"note":""},{"n":"Aircraft Parts Solutions","b":"548","y":[2026,2027],"x":90.6,"yp":620.3,"note":""},{"n":"Aircraft Parts Store","b":"761","y":[2026,2027],"x":270.6,"yp":463.3,"note":""},{"n":"Aircraft Spruce & Specialty","b":"562","y":[2027],"x":90.6,"yp":440.3,"note":""},{"n":"Aircraft Trading, Inc.","b":"1259","y":[2025,2026,2027],"x":620.5,"yp":485.3,"note":""},{"n":"Airline MRO Parts","b":"955","y":[2025,2026,2027],"x":415.6,"yp":530.3,"note":""},{"n":"AIRSPACE","b":"855","y":[2026,2027],"x":348.6,"yp":530.3,"note":""},{"n":"AirTera","b":"669","y":[2027],"x":203.6,"yp":350.3,"note":""},{"n":"Airtrek Robotics","b":"1340","y":[2026],"x":642.5,"yp":710.3,"note":""},{"n":"Alabama Aerospace","b":"749","y":[2026],"x":270.6,"yp":620.3,"note":""},{"n":"Alaris Aerospace Systems, LLC","b":"922","y":[2023,2024,2025,2026,2027],"x":370.6,"yp":935.3,"note":"","t":1,"px":370.6,"py":935.3,"d":1,"s":6,"why":"At every PBExpo since 2023 (5 of 5). Shares a stop with JSSI (924) and ends Day 1 near the center aisle."},{"n":"Alloy Precision Technologies","b":"513","y":[2027],"x":135.6,"yp":1067.5,"note":""},{"n":"Alpha Aircraft Systems","b":"1223","y":[2025,2026],"x":620.5,"yp":935.3,"note":""},{"n":"Altitude Parts LLC","b":"777","y":[2025,2026,2027],"x":270.6,"yp":238.3,"note":""},{"n":"Ambry Hill Technologies ERP & MRO Software","b":"740","y":[2024,2025,2026,2027],"x":225.6,"yp":710.3,"note":"","t":3,"px":225.6,"py":710.3},{"n":"Ameron, Ametek MRO","b":"714","y":[],"x":225.6,"yp":1048.3,"note":""},{"n":"AMI Metals Inc.-Aluminum Distributor & Value Add","b":"741","y":[2025,2026,2027],"x":270.6,"yp":710.3,"note":""},{"n":"Amtra Aero Component Solutions","b":"1363","y":[2027],"x":687.5,"yp":437.5,"note":""},{"n":"AOne Parts & Logistics, LLC","b":"572","y":[2026,2027],"x":90.6,"yp":305.3,"note":""},{"n":"ARC145","b":"510","y":[2026,2027],"x":90.6,"yp":1093.3,"note":""},{"n":"Ardleigh Minerals, Inc.","b":"646","y":[2027],"x":158.6,"yp":643.3,"note":""},{"n":"Atomic Industries","b":"1353","y":[2027],"x":687.5,"yp":575.3,"note":""},{"n":"AutoBuilders General Contracting Services","b":"659","y":[2027],"x":203.6,"yp":485.3,"note":""},{"n":"Autoform","b":"1250","y":[2027],"x":575.5,"yp":598.3,"note":""},{"n":"Autologue","b":"518","y":[2027],"x":90.6,"yp":1003.3,"note":""},{"n":"AVEMAR Group","b":"1077","y":[2023,2025,2026,2027],"x":485.5,"yp":260.3,"note":"","t":2,"px":485.5,"py":260.3},{"n":"Aviation Component Solutions","b":"865","y":[2025,2026,2027],"x":348.6,"yp":395.3,"note":""},{"n":"Aviation Plus Inc.","b":"754","y":[2024,2025,2026,2027],"x":225.6,"yp":530.3,"note":"","t":1,"px":225.6,"py":530.3,"d":1,"s":3,"why":"At 4 of the last 5 PBExpos. Picked from the four-time group because it sits on the Day 1 loop between CRS Jet Spares and C&L."},{"n":"Aviation Suppliers Association","b":"1029","y":[2025,2026],"x":485.5,"yp":868.3,"note":""},{"n":"Aviation Technology","b":"1049","y":[2025,2026,2027],"x":485.5,"yp":620.3,"note":""},{"n":"Avionic Instruments","b":"1276","y":[2027],"x":575.5,"yp":238.3,"note":""},{"n":"AvioTrade","b":"1263","y":[2025,2026,2027],"x":620.5,"yp":440.3,"note":""},{"n":"AvSight","b":"539","y":[2023,2024,2025],"x":135.6,"yp":755.3,"note":""},{"n":"Avstock Aero Assets Trading Dwc LLC","b":"664","y":[2027],"x":158.6,"yp":395.3,"note":""},{"n":"BATS – Business Aviation Techservices GmbH","b":"914","y":[2025,2026,2027],"x":370.6,"yp":1048.3,"note":""},{"n":"Bayco / KFA","b":"1076","y":[2025,2026,2027],"x":440.5,"yp":260.3,"note":""},{"n":"Bear Hyde LLC Kortechnik","b":"640","y":[2027],"x":158.6,"yp":710.3,"note":""},{"n":"Bella Terra Interior Solutions // Clean Armor Technology // Cuvo Lighting","b":"555","y":[2027],"x":137.5,"yp":527.8,"note":""},{"n":"Belmont Bank & Trust","b":"614","y":[2027],"x":158.6,"yp":1048.3,"note":""},{"n":"Big Top USA","b":"1009","y":[2027],"x":485.5,"yp":1115.3,"note":""},{"n":"Bird Management Solutions","b":"1106","y":[2026,2027],"x":507.5,"yp":1138.3,"note":""},{"n":"Black Mamba Safety","b":"834","y":[2026,2027],"x":293.6,"yp":800.3,"note":""},{"n":"Boltster","b":"910","y":[2027],"x":370.6,"yp":1093.3,"note":""},{"n":"Bridge Air","b":"1177","y":[2027],"x":552.5,"yp":238.3,"note":""},{"n":"BUELL AERO GROUP LLC","b":"744","y":[2027],"x":225.6,"yp":665.3,"note":""},{"n":"Buffalo Shrink Wrap","b":"1041","y":[2024,2025,2026,2027],"x":485.5,"yp":710.3,"note":"Right beside the PartsBase booth, so an easy grab.","t":3,"px":485.5,"py":710.3},{"n":"C&L Aviation Group","b":"823","y":[2023,2024,2025,2027],"x":348.6,"yp":935.3,"note":"Airline & Operators Pavilion sponsor. Verify on the Master Tracker and credit it if it comes up.","t":1,"px":340.6,"py":935.3,"d":1,"s":4,"why":"At 4 of the last 5 PBExpos. Sponsors the Airline & Operators Pavilion and has a 30-foot booth, so the crew has room to set up."},{"n":"CADDi","b":"1308","y":[2027],"x":642.5,"yp":1115.3,"note":""},{"n":"CAM Innovation","b":"1306","y":[2027],"x":642.5,"yp":1138.3,"note":""},{"n":"Carestream NDT","b":"1127","y":[2026,2027],"x":552.5,"yp":890.3,"note":""},{"n":"Castle Aviation","b":"626","y":[2027],"x":158.6,"yp":890.3,"note":""},{"n":"Century Fasteners Corp.","b":"647","y":[2027],"x":203.6,"yp":643.3,"note":""},{"n":"Certified Metal Finishing","b":"755","y":[2025,2026,2027],"x":270.6,"yp":530.3,"note":""},{"n":"Chrysallid Intelligenx Corporate Construct","b":"848","y":[2026,2027],"x":293.6,"yp":620.3,"note":""},{"n":"Cirium","b":"630","y":[],"x":158.6,"yp":845.3,"note":""},{"n":"City of Denton Economic - Development Council","b":"1323","y":[2027],"x":687.5,"yp":935.3,"note":""},{"n":"City of North Port","b":"1057","y":[2026,2027],"x":485.5,"yp":508.3,"note":""},{"n":"Clampco Products, Inc","b":"1311","y":[2027],"x":687.5,"yp":1093.3,"note":""},{"n":"Clean Sea LLC","b":"1375","y":[2027],"x":687.5,"yp":260.3,"note":""},{"n":"Cleaning Technologies Group","b":"1150","y":[2026,2027],"x":507.5,"yp":598.3,"note":""},{"n":"Clear Sky Aircraft Parts & Teardown","b":"1271","y":[2023,2024,2025,2026,2027],"x":620.5,"yp":328.3,"note":"","t":1,"px":620.5,"py":328.3,"d":2,"s":6,"why":"At every PBExpo since 2023 (5 of 5). Ends Day 2 beside the Airline & Operators Pavilion, at the back of the hall."},{"n":"CoachAir Aviation Intelligence","b":"1237","y":[2027],"x":620.5,"yp":778.3,"note":""},{"n":"Columbia Southern University","b":"612","y":[2024,2026,2027],"x":158.6,"yp":1070.3,"note":""},{"n":"Common Cyber","b":"1025","y":[2027],"x":485.5,"yp":913.3,"note":""},{"n":"Complete Contact ERP","b":"932","y":[],"x":370.6,"yp":823.3,"note":""},{"n":"Composite Inspection Consulting","b":"606","y":[2025,2026,2027],"x":158.6,"yp":1138.3,"note":""},{"n":"Conax Technologies","b":"1107","y":[2026,2027],"x":552.5,"yp":1138.3,"note":""},{"n":"Contender Aviation, Corp.","b":"671","y":[2026,2027],"x":203.6,"yp":328.3,"note":""},{"n":"Controller","b":"514","y":[2027],"x":90.6,"yp":1048.3,"note":""},{"n":"Corpay","b":"768","y":[2027],"x":225.6,"yp":350.3,"note":""},{"n":"Creative Safety Supply","b":"959","y":[2026,2027],"x":415.6,"yp":485.3,"note":""},{"n":"Crossroad Distributors","b":"1315","y":[2027],"x":687.5,"yp":1048.3,"note":""},{"n":"CRS JET SPARES","b":"638","y":[2023,2024,2025,2026,2027],"x":158.6,"yp":755.3,"note":"","t":1,"px":158.6,"py":755.3,"d":1,"s":2,"why":"At every PBExpo since 2023 (5 of 5). Next stop up the west side."},{"n":"Cybersec Investments LLC","b":"1014","y":[2027],"x":440.5,"yp":1048.3,"note":""},{"n":"Czech Airlines Technics","b":"1261","y":[2026,2027],"x":620.5,"yp":463.3,"note":""},{"n":"DAC -EP LLC","b":"1273","y":[2026,2027],"x":620.5,"yp":305.3,"note":""},{"n":"Daes Group","b":"1024","y":[],"x":440.5,"yp":913.3,"note":""},{"n":"Dakota Air Parts International Inc.","b":"652","y":[2027],"x":158.6,"yp":575.3,"note":""},{"n":"DAS Aviation","b":"923","y":[2025,2026,2027],"x":415.6,"yp":935.3,"note":""},{"n":"Data Integrity Services","b":"813","y":[2026,2027],"x":348.6,"yp":1070.3,"note":""},{"n":"DEliteUSA Inc.","b":"668","y":[2027],"x":158.6,"yp":350.3,"note":""},{"n":"Delmaco Manufacturing","b":"1143","y":[2026,2027],"x":552.5,"yp":688.3,"note":""},{"n":"DGM FLORIDA LLC","b":"1141","y":[2025,2027],"x":552.5,"yp":707.5,"note":""},{"n":"Diversified Aviation","b":"1012","y":[],"x":440.5,"yp":1070.3,"note":""},{"n":"DNV","b":"1019","y":[2026,2027],"x":485.5,"yp":1003.3,"note":""},{"n":"Dodson International Parts Inc.","b":"1146","y":[2026,2027],"x":507.5,"yp":643.3,"note":""},{"n":"DTX Aerospace","b":"965","y":[2026,2027],"x":415.6,"yp":395.3,"note":""},{"n":"Duncan Aviation","b":"1039","y":[2024,2025,2026,2027],"x":485.5,"yp":755.3,"note":"","t":1,"px":485.5,"py":755.3,"d":2,"s":3,"why":"At 4 of the last 5 PBExpos. Picked from the four-time group because it sits next to AeroKool (1136): two interviews, one setup."},{"n":"Dynajet Aviation","b":"541","y":[2027],"x":135.6,"yp":710.3,"note":""},{"n":"EASYFLYERS USA LOGISTICS INC.","b":"1054","y":[2025,2026,2027],"x":440.5,"yp":530.3,"note":""},{"n":"Effective Promos","b":"544","y":[2027],"x":90.6,"yp":665.3,"note":""},{"n":"Elgin USA","b":"1260","y":[2026,2027],"x":575.5,"yp":463.3,"note":""},{"n":"Elite Electric Products","b":"760","y":[2027],"x":225.6,"yp":463.3,"note":""},{"n":"Elliott Aviation","b":"515","y":[2027],"x":135.6,"yp":1048.3,"note":""},{"n":"Embry-Riddle Aeronautical University","b":"525","y":[2025,2026,2027],"x":135.6,"yp":913.3,"note":""},{"n":"Engine Management Specialist, LLC","b":"563","y":[2027],"x":135.6,"yp":440.3,"note":""},{"n":"EOLE Aero","b":"1325","y":[2027],"x":687.5,"yp":913.3,"note":""},{"n":"Eppco Enterprises","b":"1017","y":[2026,2027],"x":485.5,"yp":1025.3,"note":""},{"n":"Everglades University","b":"613","y":[2026,2027],"x":203.6,"yp":1070.3,"note":""},{"n":"FACC","b":"1206","y":[2027],"x":575.5,"yp":1138.3,"note":""},{"n":"Fairhope Aerospace","b":"875","y":[2025,2026,2027],"x":348.6,"yp":260.3,"note":""},{"n":"FARO Creaform","b":"807","y":[],"x":348.6,"yp":1138.3,"note":""},{"n":"Fastenal","b":"636","y":[2027],"x":158.6,"yp":778.3,"note":""},{"n":"Fastening Systems International, Inc.","b":"521","y":[2027],"x":135.6,"yp":977.5,"note":""},{"n":"FEAM","b":"632","y":[2027],"x":158.6,"yp":823.3,"note":""},{"n":"FibreGlast Development","b":"523","y":[2025,2026,2027],"x":135.6,"yp":935.3,"note":"Charging Lounge sponsor. Verify on the Master Tracker and credit it if named.","t":3,"px":135.6,"py":935.3},{"n":"Fieldtech Avionics & Instruments","b":"639","y":[2025,2026,2027],"x":203.6,"yp":755.3,"note":""},{"n":"Finishing RX, LLC & ALMCO","b":"550","y":[2027],"x":90.6,"yp":598.3,"note":""},{"n":"Fire Rover","b":"1130","y":[2027],"x":507.5,"yp":845.3,"note":""},{"n":"Firetrol Protection Systems","b":"861","y":[2026,2027],"x":350.5,"yp":462.7,"note":""},{"n":"First Search / Stable Ascent","b":"917","y":[2025,2026,2027],"x":415.6,"yp":1025.3,"note":""},{"n":"FirstKem LLC","b":"806","y":[2026,2027],"x":293.6,"yp":1138.3,"note":""},{"n":"FlexDecks Inc.","b":"964","y":[2026,2027],"x":370.6,"yp":395.3,"note":""},{"n":"Fly Dynamics Solutions","b":"1327","y":[2027],"x":687.5,"yp":890.3,"note":""},{"n":"Fortify Building Solutions","b":"655","y":[],"x":203.6,"yp":530.3,"note":""},{"n":"Fortress Abrasive Blast Systems","b":"1312","y":[2027],"x":642.5,"yp":1070.3,"note":""},{"n":"FTAir","b":"549","y":[2026,2027],"x":135.6,"yp":620.3,"note":""},{"n":"Fuze Logistics Services, Inc.","b":"624","y":[2027],"x":158.6,"yp":913.3,"note":""},{"n":"GA Telesis, LLC","b":"675","y":[2024,2025],"x":203.6,"yp":260.3,"note":""},{"n":"GAL Aerospace","b":"1160","y":[2025,2026,2027],"x":507.5,"yp":463.3,"note":""},{"n":"Gal Aerospace (Gal Aerostaff)","b":"422","y":[2025,2026,2027],"x":23.6,"yp":935.3,"note":""},{"n":"Galaxy International","b":"1140","y":[2026,2027],"x":507.5,"yp":710.3,"note":""},{"n":"General Electrodynamics Corporation","b":"763","y":[2027],"x":270.6,"yp":440.3,"note":""},{"n":"Glass Aero","b":"1176","y":[2023,2024,2025,2026],"x":507.5,"yp":260.3,"note":"On the 2027 floor plan, but no won 2027 PBExpo order yet. Confirm before the show.","t":2,"px":507.5,"py":260.3},{"n":"Global Mena Aerospace","b":"1360","y":[2027],"x":642.5,"yp":463.3,"note":""},{"n":"Goflight AI","b":"1336","y":[2027],"x":642.5,"yp":778.3,"note":""},{"n":"GoKlean Products","b":"1262","y":[2025,2026,2027],"x":575.5,"yp":440.3,"note":"Filmed in 2026. Ask what has changed since last year.","t":3,"px":575.5,"py":440.3},{"n":"Gorilla Mill","b":"1224","y":[2027],"x":575.5,"yp":913.3,"note":""},{"n":"Graymills","b":"1033","y":[2026,2027],"x":485.5,"yp":823.3,"note":""},{"n":"GreenBridge Capital","b":"1147","y":[2027],"x":552.5,"yp":643.3,"note":""},{"n":"Greenleaf Corporation","b":"915","y":[2027],"x":415.6,"yp":1048.3,"note":""},{"n":"GUYDLOGISTICS","b":"1307","y":[2026,2027],"x":687.5,"yp":1138.3,"note":""},{"n":"H3R Aviation, Inc","b":"927","y":[2026],"x":415.6,"yp":890.3,"note":""},{"n":"Habco MRO","b":"975","y":[2025,2027],"x":415.6,"yp":257.5,"note":""},{"n":"HALL Technical Products and Design, LLC.","b":"1347","y":[],"x":687.5,"yp":643.3,"note":""},{"n":"Hangsterfer's Laboratories, Inc.","b":"607","y":[2026,2027],"x":205.5,"yp":1137.7,"note":""},{"n":"Harmoni Solution, Inc.","b":"707","y":[2026,2027],"x":270.6,"yp":1138.3,"note":""},{"n":"Haskell","b":"912","y":[2027],"x":370.6,"yp":1070.3,"note":""},{"n":"Heatcon Composite Systems","b":"966","y":[2027],"x":370.6,"yp":373.3,"note":""},{"n":"Heatshrink","b":"1373","y":[2027],"x":687.5,"yp":305.3,"note":""},{"n":"Helicopter Spares, Inc.","b":"610","y":[2027],"x":158.6,"yp":1093.3,"note":""},{"n":"HEMERA Aerospace","b":"775","y":[2027],"x":270.6,"yp":260.3,"note":""},{"n":"HEMO Cleaning Systems USA Inc.","b":"1319","y":[2027],"x":687.5,"yp":1003.3,"note":""},{"n":"Herber Aircraft Service","b":"733","y":[2025,2026,2027],"x":270.6,"yp":823.3,"note":""},{"n":"HERMLE","b":"734","y":[2027],"x":225.6,"yp":800.3,"note":""},{"n":"Hexagon Manufacturing Intelligence","b":"1155","y":[2026,2027],"x":552.5,"yp":530.3,"note":""},{"n":"HexArmor","b":"1337","y":[2027],"x":687.5,"yp":778.3,"note":""},{"n":"High Caliber Aerospace","b":"1137","y":[2026,2027],"x":552.5,"yp":778.3,"note":""},{"n":"Higher Standards Aerospace","b":"1322","y":[2023,2027],"x":642.5,"yp":935.3,"note":""},{"n":"Hop a Jet","b":"1235","y":[2027],"x":620.5,"yp":800.3,"note":""},{"n":"Horix Aerospace Ltd","b":"564","y":[2027],"x":90.6,"yp":395.3,"note":""},{"n":"Howco - Processor and distributor of high-performance alloys","b":"1112","y":[2027],"x":507.5,"yp":1070.3,"note":""},{"n":"HRD Aero Systems, Inc.","b":"742","y":[2026,2027],"x":225.6,"yp":688.3,"note":"Filmed in 2026. Ask what has changed since last year.","t":3,"px":225.6,"py":688.3},{"n":"Hydrasearch","b":"665","y":[2025,2026,2027],"x":203.6,"yp":395.3,"note":""},{"n":"HYTORC","b":"846","y":[2025,2026,2027],"x":293.6,"yp":643.3,"note":""},{"n":"ICCS Mexcio","b":"1365","y":[],"x":687.5,"yp":395.3,"note":""},{"n":"IHC LLC","b":"1159","y":[2027],"x":552.5,"yp":485.3,"note":""},{"n":"Impresa Corp.","b":"770","y":[2026,2027],"x":225.6,"yp":328.3,"note":""},{"n":"IMV America","b":"1374","y":[2027],"x":642.5,"yp":260.3,"note":""},{"n":"INAir Aviation Services","b":"1241","y":[2024,2025,2026,2027],"x":620.5,"yp":710.3,"note":"Order history is under INAir Legacy Avionics. Confirm it is the same company.","t":2,"px":620.5,"py":710.3},{"n":"INCERTEC","b":"1007","y":[2025,2026,2027],"x":485.5,"yp":1138.3,"note":""},{"n":"Incora","b":"1281","y":[2027],"x":620.5,"yp":193.3,"note":""},{"n":"Innovators Transportation LLC DBA Global Innovators Inc.","b":"876","y":[2027],"x":293.6,"yp":238.3,"note":""},{"n":"Inside PBExpo 2028","b":"1115","y":[],"x":555.0,"yp":1047.7,"note":""},{"n":"INSOCO","b":"634","y":[2027],"x":158.6,"yp":800.3,"note":""},{"n":"Inspection Arsenal","b":"1008","y":[2027],"x":440.5,"yp":1115.3,"note":""},{"n":"Inspire Aircraft Services","b":"1180","y":[],"x":507.5,"yp":193.3,"note":""},{"n":"International Fastener Expo","b":"1359","y":[],"x":687.5,"yp":485.3,"note":""},{"n":"International Synergy For Technical Services","b":"736","y":[2025,2026],"x":225.6,"yp":778.3,"note":""},{"n":"IP Displays","b":"751","y":[2027],"x":270.6,"yp":598.3,"note":""},{"n":"Iridium Manufacturing","b":"737","y":[2026,2027],"x":270.6,"yp":778.3,"note":""},{"n":"Ironfleet","b":"661","y":[2027],"x":203.6,"yp":463.3,"note":""},{"n":"Jackson Jet Center","b":"1013","y":[2025,2026,2027],"x":485.5,"yp":1070.3,"note":""},{"n":"JATA Travel Technology","b":"1078","y":[2027],"x":440.5,"yp":215.3,"note":""},{"n":"Jet Essentials","b":"818","y":[2026,2027],"x":293.6,"yp":1003.3,"note":""},{"n":"JinxQMS","b":"645","y":[2027],"x":203.6,"yp":665.3,"note":""},{"n":"John Greene Logistics & Transport Company","b":"862","y":[2025,2026,2027],"x":293.6,"yp":440.3,"note":""},{"n":"JSSI Parts & Engines","b":"924","y":[2023,2024,2025,2026,2027],"x":370.6,"yp":913.3,"note":"","t":1,"px":400.6,"py":913.3,"d":1,"s":5,"why":"At every PBExpo since 2023 (5 of 5). Shares a stop with Alaris (922): two interviews, one setup."},{"n":"JT Aerospace LLC","b":"1068","y":[2026,2027],"x":440.5,"yp":350.3,"note":""},{"n":"KH Industries","b":"653","y":[2027],"x":203.6,"yp":575.3,"note":""},{"n":"Klinger IGI","b":"1258","y":[2027],"x":575.5,"yp":485.3,"note":""},{"n":"Kresco Solutions","b":"571","y":[2027],"x":135.6,"yp":328.3,"note":""},{"n":"Lake Country Avionics","b":"929","y":[2026,2027],"x":415.6,"yp":868.3,"note":""},{"n":"LastMile Delivery","b":"1026","y":[2027],"x":440.5,"yp":890.3,"note":""},{"n":"Lee Aerospace Inc.","b":"511","y":[2023,2024,2025,2026,2027],"x":135.6,"yp":1093.3,"note":"","t":1,"px":135.6,"py":1093.3,"d":1,"s":1,"why":"At every PBExpo since 2023 (5 of 5). Closest must-get to the entrance, so Day 1 starts filming within a minute of walking in."},{"n":"Leonardo DRS","b":"424","y":[],"x":23.6,"yp":913.3,"note":""},{"n":"Liberty Partners","b":"512","y":[2027],"x":90.6,"yp":1070.3,"note":""},{"n":"lifeimaging","b":"520","y":[],"x":90.6,"yp":980.3,"note":""},{"n":"Logistic Specialties, Inc.","b":"976","y":[2027],"x":370.6,"yp":238.3,"note":""},{"n":"LPKF Laser & Electronics","b":"554","y":[2027],"x":90.6,"yp":530.3,"note":""},{"n":"Magido USA","b":"1131","y":[2027],"x":555.0,"yp":842.8,"note":""},{"n":"Mahr Metering Systems Corp.","b":"735","y":[2027],"x":270.6,"yp":800.3,"note":""},{"n":"March Aviation Inc.","b":"937","y":[2023,2024,2025,2026,2027],"x":417.5,"yp":777.7,"note":"","t":1,"px":417.5,"py":777.7,"d":2,"s":1,"why":"At every PBExpo since 2023 (5 of 5). Opens Day 2 a few steps from the PartsBase booth, our home base."},{"n":"Marposs","b":"1339","y":[2027],"x":687.5,"yp":755.3,"note":""},{"n":"Marvel Aviation Solutions","b":"1369","y":[2027],"x":687.5,"yp":350.3,"note":""},{"n":"MB Metal Technologies","b":"1111","y":[2026,2027],"x":552.5,"yp":1093.3,"note":""},{"n":"Meltric","b":"1108","y":[2027],"x":507.5,"yp":1115.3,"note":""},{"n":"Miami Dade College","b":"439","y":[2026,2027],"x":68.6,"yp":755.3,"note":""},{"n":"Mid-State Aerospace, Inc.","b":"873","y":[2024,2025,2026,2027],"x":348.6,"yp":305.3,"note":"","t":2,"px":348.6,"py":305.3},{"n":"Millennium International","b":"1275","y":[2025,2026,2027],"x":620.5,"yp":260.3,"note":""},{"n":"Mitchell Aircraft, LLC","b":"1162","y":[2023,2024,2025,2026,2027],"x":507.5,"yp":440.3,"note":"","t":1,"px":507.5,"py":440.3,"d":2,"s":5,"why":"At every PBExpo since 2023 (5 of 5). On the way up the east side toward the Airline & Operators Pavilion."},{"n":"Mitutoyo","b":"575","y":[2027],"x":137.5,"yp":259.7,"note":""},{"n":"Modern Chemical Inc.","b":"1222","y":[2027],"x":575.5,"yp":935.3,"note":""},{"n":"MOHR Test and Measurement LLC","b":"957","y":[2025,2026,2027],"x":415.6,"yp":508.3,"note":""},{"n":"Monroe Aerospace","b":"869","y":[2027],"x":348.6,"yp":350.3,"note":""},{"n":"Motulus","b":"774","y":[2027],"x":225.6,"yp":260.3,"note":""},{"n":"MTW Aerospace, Inc","b":"712","y":[2026,2027],"x":225.6,"yp":1070.3,"note":""},{"n":"Mueller-Kueps LP","b":"1355","y":[2027],"x":687.5,"yp":530.3,"note":""},{"n":"Murphy and Nolan","b":"814","y":[2026,2027],"x":293.6,"yp":1048.3,"note":""},{"n":"National Aero Stands","b":"1001","y":[2027],"x":485.5,"yp":1216.3,"note":""},{"n":"Navigamo","b":"1110","y":[2027],"x":507.5,"yp":1093.3,"note":""},{"n":"NDT Quality Training Online","b":"531","y":[2026,2027],"x":135.6,"yp":845.3,"note":""},{"n":"Newco Inc","b":"1030","y":[2023,2024,2026,2027],"x":440.5,"yp":845.3,"note":"Near the PartsBase booth.","t":3,"px":440.5,"py":845.3},{"n":"Newcomb Spring Corp.","b":"1128","y":[2027],"x":507.5,"yp":868.3,"note":""},{"n":"Nexel","b":"1080","y":[2027],"x":440.5,"yp":193.3,"note":""},{"n":"NG Aviation Partners","b":"1278","y":[2027],"x":575.5,"yp":215.3,"note":""},{"n":"NovaStar","b":"930","y":[2027],"x":370.6,"yp":845.3,"note":""},{"n":"NSA Cybersecurity Collaboration Center (CCC)","b":"509","y":[2027],"x":135.6,"yp":1115.3,"note":""},{"n":"Oberg Industries","b":"1152","y":[2027],"x":507.5,"yp":575.3,"note":""},{"n":"Omni Aircraft Maintenance","b":"1247","y":[2027],"x":620.5,"yp":643.3,"note":""},{"n":"Opti-Blast","b":"620","y":[2025,2026,2027],"x":158.6,"yp":980.3,"note":""},{"n":"Pacific Air Industries","b":"1175","y":[2025,2026,2027],"x":552.5,"yp":260.3,"note":""},{"n":"Packaging Strategies, Inc.","b":"1118","y":[2025,2026,2027],"x":507.5,"yp":1003.3,"note":""},{"n":"Packaging Systems","b":"1213","y":[2026,2027],"x":620.5,"yp":1070.3,"note":""},{"n":"Pallet Trader","b":"1149","y":[2027],"x":552.5,"yp":620.3,"note":""},{"n":"PanoStat, LLC","b":"833","y":[2025,2026,2027],"x":348.6,"yp":823.3,"note":""},{"n":"Paragon Manufacturing","b":"750","y":[2027],"x":225.6,"yp":598.3,"note":""},{"n":"Parts Aviation Solutions LLC","b":"1226","y":[2026,2027],"x":575.5,"yp":890.3,"note":""},{"n":"PartsBase","b":"1042","y":[],"x":355.5,"yp":687.1,"note":""},{"n":"Pentagon 2000 Software","b":"1023","y":[2023,2024,2025,2026,2027],"x":485.5,"yp":932.5,"note":"Software vendor, a different angle from the parts sellers.","t":1,"px":485.5,"py":932.5,"d":2,"s":2,"why":"At every PBExpo since 2023 (5 of 5). A software company, not a parts seller, which adds a different voice to the reel."},{"n":"Phoenix Aerospace Components","b":"1317","y":[2027],"x":687.5,"yp":1025.3,"note":""},{"n":"Phoenix Specialty MFG. Co.","b":"1313","y":[2026,2027],"x":687.5,"yp":1070.3,"note":""},{"n":"Pilgrim Harp","b":"756","y":[2027],"x":225.6,"yp":508.3,"note":""},{"n":"Pioneer Service","b":"1229","y":[2027],"x":620.5,"yp":868.3,"note":""},{"n":"Pivotal Manufacturing Inc.","b":"758","y":[2027],"x":225.6,"yp":485.3,"note":""},{"n":"Plane Part Solutions","b":"908","y":[2025],"x":370.6,"yp":1115.3,"note":""},{"n":"Platinum Sky Maintenance Partners LLC","b":"648","y":[2027],"x":158.6,"yp":620.3,"note":""},{"n":"PowerAeroSuites","b":"933","y":[2023,2025,2026,2027],"x":415.6,"yp":845.3,"note":"","t":2,"px":415.6,"py":845.3},{"n":"Prattville Turbine Engines","b":"1358","y":[2027],"x":642.5,"yp":485.3,"note":""},{"n":"Precise Aviation","b":"1158","y":[2026],"x":507.5,"yp":485.3,"note":""},{"n":"Precision Fabricating and Cleaning Company, Inc.","b":"1243","y":[2027],"x":620.5,"yp":688.3,"note":""},{"n":"Precision Measurement Inc.","b":"738","y":[2026,2027],"x":225.6,"yp":755.3,"note":""},{"n":"Precision Resource","b":"1210","y":[2027],"x":575.5,"yp":1093.3,"note":""},{"n":"Precitec, Inc.","b":"1279","y":[2027],"x":620.5,"yp":215.3,"note":""},{"n":"Proponent","b":"1070","y":[2026,2027],"x":440.5,"yp":328.3,"note":""},{"n":"QC Laboratories, Inc.","b":"815","y":[2026,2027],"x":348.6,"yp":1048.3,"note":""},{"n":"QT Aerospace","b":"961","y":[2026,2027],"x":415.6,"yp":463.3,"note":""},{"n":"Quaker Houghton","b":"1109","y":[2027],"x":552.5,"yp":1115.3,"note":""},{"n":"Qualified Technologies","b":"1126","y":[2025,2026,2027],"x":507.5,"yp":890.3,"note":""},{"n":"Quality Corporate Aircraft Services","b":"1037","y":[2026,2027],"x":485.5,"yp":778.3,"note":""},{"n":"R+L Global Logistics","b":"1011","y":[2027],"x":485.5,"yp":1093.3,"note":""},{"n":"RAF","b":"670","y":[],"x":158.6,"yp":328.3,"note":""},{"n":"RAM Aircraft LP","b":"445","y":[2027],"x":68.6,"yp":676.3,"note":""},{"n":"Ramp Communications","b":"1338","y":[2026,2027],"x":642.5,"yp":755.3,"note":""},{"n":"RCAL Products","b":"1031","y":[2026,2027],"x":485.5,"yp":845.3,"note":""},{"n":"Redline Aviation","b":"517","y":[2026,2027],"x":135.6,"yp":1025.3,"note":""},{"n":"Redline Chambers Inc","b":"1219","y":[2027],"x":620.5,"yp":1003.3,"note":""},{"n":"REL, Inc.","b":"1207","y":[2026,2027],"x":620.5,"yp":1138.3,"note":""},{"n":"Right Rudder Marketing","b":"616","y":[2027],"x":158.6,"yp":1025.3,"note":""},{"n":"Riken Construction & Design","b":"1061","y":[2026,2027],"x":485.5,"yp":463.3,"note":""},{"n":"Rim Alliance","b":"871","y":[2026,2027],"x":348.6,"yp":328.3,"note":""},{"n":"Rolled Alloys","b":"1309","y":[2027],"x":687.5,"yp":1115.3,"note":""},{"n":"Rotor Clip","b":"1020","y":[2025,2026,2027],"x":440.5,"yp":980.3,"note":""},{"n":"Safety Consultants","b":"508","y":[2027],"x":90.6,"yp":1115.3,"note":""},{"n":"Sahar Group, LLC","b":"974","y":[2024,2025,2026,2027],"x":370.6,"yp":260.3,"note":"","t":2,"px":370.6,"py":260.3},{"n":"Sales Patriot","b":"1255","y":[2025,2027],"x":620.5,"yp":530.3,"note":""},{"n":"Saywell International","b":"972","y":[2025,2026,2027],"x":370.6,"yp":305.3,"note":""},{"n":"Schrager Hampson Aviation Insurance Agency, LLC","b":"711","y":[2027],"x":270.6,"yp":1093.3,"note":""},{"n":"Sciemetric Instruments","b":"1236","y":[2026,2027],"x":575.5,"yp":778.3,"note":""},{"n":"SEAL Aero Parts","b":"907","y":[2024,2025,2026,2027],"x":415.6,"yp":1138.3,"note":"Also listed at booth 423 as SEAL Aviation.","t":2,"px":415.6,"py":1138.3},{"n":"SEAL Aviation","b":"423","y":[],"x":68.6,"yp":935.3,"note":""},{"n":"Serfilco","b":"1253","y":[],"x":620.5,"yp":575.3,"note":""},{"n":"SGS North America","b":"721","y":[2026,2027],"x":270.6,"yp":980.3,"note":""},{"n":"Sharp Promo","b":"506","y":[2025,2026,2027],"x":90.6,"yp":1138.3,"note":""},{"n":"Shield Technologies/Envelop Protective Covers","b":"753","y":[2025,2026,2027],"x":270.6,"yp":575.3,"note":""},{"n":"SIC Marking","b":"1018","y":[2025,2026,2027],"x":440.5,"yp":1003.3,"note":""},{"n":"Simpson Aerospace Services","b":"540","y":[2027],"x":90.6,"yp":710.3,"note":""},{"n":"Sinex Solutions","b":"809","y":[2027],"x":348.6,"yp":1115.3,"note":""},{"n":"Sky Mart, a GracoRoberts Company","b":"565","y":[2023,2026,2027],"x":135.6,"yp":395.3,"note":""},{"n":"Skyservice","b":"1163","y":[2025,2026,2027],"x":552.5,"yp":440.3,"note":""},{"n":"Smiths MRO","b":"558","y":[],"x":90.6,"yp":485.3,"note":""},{"n":"SMR Technologies","b":"1114","y":[2027],"x":507.5,"yp":1048.3,"note":""},{"n":"Sonic Tools LP","b":"816","y":[2027],"x":293.6,"yp":1025.3,"note":""},{"n":"Southwind Aviation","b":"633","y":[2025,2026,2027],"x":203.6,"yp":823.3,"note":""},{"n":"Spaero","b":"619","y":[2027],"x":205.5,"yp":1002.7,"note":""},{"n":"Splendore Aviation","b":"970","y":[2027],"x":370.6,"yp":328.3,"note":""},{"n":"STATZ Corporation","b":"1354","y":[2027],"x":642.5,"yp":530.3,"note":""},{"n":"Staub Precision Machine Inc.","b":"651","y":[],"x":203.6,"yp":598.3,"note":""},{"n":"Strategic Alternate Sourcing Program Office, USAF","b":"608","y":[2023,2025,2026,2027],"x":158.6,"yp":1115.3,"note":""},{"n":"Stratos Stations","b":"747","y":[2027],"x":270.6,"yp":643.3,"note":""},{"n":"Stükerjürgen Aerospace Composites GmbH & Co. KG","b":"739","y":[2026,2027],"x":270.6,"yp":755.3,"note":""},{"n":"SV Tronics","b":"762","y":[2027],"x":225.6,"yp":440.3,"note":""},{"n":"Taber Industries","b":"1227","y":[2026,2027],"x":620.5,"yp":890.3,"note":""},{"n":"Team Torque Inc.","b":"1124","y":[2027],"x":507.5,"yp":913.3,"note":""},{"n":"Team Worldwide Global Logistics Solutions","b":"967","y":[2027],"x":415.6,"yp":373.3,"note":""},{"n":"TeamGlobal","b":"860","y":[2025,2026,2027],"x":293.6,"yp":463.3,"note":"Filmed in 2026, and the Career Runway sponsor. Ask what has changed since last year.","t":3,"px":293.6,"py":463.3},{"n":"Tennessee Aircraft Company","b":"1314","y":[2025,2026,2027],"x":642.5,"yp":1048.3,"note":""},{"n":"Terre Haute Regional Airport","b":"810","y":[2027],"x":293.6,"yp":1104.3,"note":""},{"n":"Tes Service","b":"819","y":[2024,2025,2026,2027],"x":350.5,"yp":1002.7,"note":"Order history is under TES Parts. Confirm it is the same company.","t":2,"px":350.5,"py":1002.7},{"n":"Teslong","b":"1209","y":[2027],"x":620.5,"yp":1115.3,"note":""},{"n":"Test Products International","b":"954","y":[2026],"x":370.6,"yp":530.3,"note":""},{"n":"Textron Aviation","b":"764","y":[2026,2027],"x":225.6,"yp":395.3,"note":""},{"n":"The Blackhawk Group","b":"667","y":[],"x":203.6,"yp":373.3,"note":""},{"n":"Thnks","b":"1321","y":[2027],"x":687.5,"yp":980.3,"note":""},{"n":"Thrust Tech Accessories, Inc.","b":"856","y":[2026,2027],"x":293.6,"yp":508.3,"note":""},{"n":"TIC Aerospace","b":"1060","y":[2024,2025,2026,2027],"x":440.5,"yp":463.3,"note":"","t":2,"px":440.5,"py":463.3},{"n":"TJ4 QMS Solutions LLC","b":"717","y":[2027],"x":270.6,"yp":1025.3,"note":""},{"n":"Tool Testing Lab","b":"543","y":[2027],"x":135.6,"yp":688.3,"note":""},{"n":"Tower Metalworking Fluids","b":"911","y":[2027],"x":415.6,"yp":1115.3,"note":""},{"n":"TPC","b":"1238","y":[],"x":575.5,"yp":755.3,"note":""},{"n":"Training Tracker®","b":"1066","y":[2025,2026,2027],"x":440.5,"yp":373.3,"note":""},{"n":"Trepanning Specialties","b":"811","y":[2027],"x":348.6,"yp":1093.3,"note":""},{"n":"TriMech","b":"1242","y":[2027],"x":575.5,"yp":688.3,"note":""},{"n":"TUV Rheinland","b":"913","y":[2027],"x":415.6,"yp":1070.3,"note":""},{"n":"TWG/RequestOptix","b":"837","y":[],"x":350.5,"yp":777.7,"note":""},{"n":"UB Recovery","b":"615","y":[2026,2027],"x":203.6,"yp":1048.3,"note":""},{"n":"U-Blast Stencil","b":"618","y":[2025,2026,2027],"x":158.6,"yp":1003.3,"note":""},{"n":"Unipak Aviation","b":"812","y":[2026,2027],"x":293.6,"yp":1070.3,"note":""},{"n":"Univar Solutions","b":"1032","y":[2024,2025,2026,2027],"x":440.5,"yp":823.3,"note":"Near the PartsBase booth.","t":3,"px":440.5,"py":823.3},{"n":"UniWest","b":"1006","y":[2026,2027],"x":440.5,"yp":1138.3,"note":""},{"n":"V1 Aircraft Detailing","b":"537","y":[2027],"x":135.6,"yp":778.3,"note":""},{"n":"Vantage Specialty Chemicals","b":"1362","y":[],"x":642.5,"yp":440.3,"note":""},{"n":"Vector Climate","b":"906","y":[2025,2026,2027],"x":370.6,"yp":1138.3,"note":""},{"n":"Veloture Development Group","b":"1248","y":[2027],"x":575.5,"yp":620.3,"note":""},{"n":"VEM Tooling","b":"1318","y":[],"x":642.5,"yp":1003.3,"note":""},{"n":"Vensure HR","b":"745","y":[2027],"x":270.6,"yp":665.3,"note":""},{"n":"Veteran Commercial Cleaning, LLC","b":"829","y":[2026,2027],"x":348.6,"yp":868.3,"note":""},{"n":"ViewTech Borescopes","b":"538","y":[2027],"x":90.6,"yp":755.3,"note":""},{"n":"Vision Aero","b":"1132","y":[2026,2027],"x":507.5,"yp":823.3,"note":""},{"n":"Vitrek","b":"1125","y":[2027],"x":552.5,"yp":913.3,"note":""},{"n":"VSE Aviation","b":"842","y":[2026,2027],"x":293.6,"yp":710.3,"note":""},{"n":"W. S. Wilson Corporation","b":"663","y":[2024,2025,2026,2027],"x":203.6,"yp":440.3,"note":"","t":2,"px":203.6,"py":440.3},{"n":"WAS TURBINE CENTER","b":"1256","y":[2027],"x":575.5,"yp":530.3,"note":""},{"n":"West Coast Governor Service","b":"867","y":[2027],"x":348.6,"yp":373.3,"note":""},{"n":"Whelen Aerospace Technologies","b":"857","y":[2024,2026],"x":348.6,"yp":508.3,"note":""},{"n":"Wing Aerospace Technologies LLC","b":"715","y":[2027],"x":270.6,"yp":1048.3,"note":""},{"n":"WN Global","b":"1372","y":[2027],"x":642.5,"yp":305.3,"note":""},{"n":"Woodshippingcrates.com","b":"641","y":[2026,2027],"x":203.6,"yp":710.3,"note":""},{"n":"Wyandotte Industries","b":"519","y":[2027],"x":135.6,"yp":1003.3,"note":""},{"n":"X5 Company","b":"1349","y":[2027],"x":687.5,"yp":620.3,"note":""},{"n":"XAero","b":"1231","y":[2027],"x":620.5,"yp":845.3,"note":""},{"n":"Xstreamline Solutions","b":"1027","y":[2025,2026,2027],"x":485.5,"yp":890.3,"note":""},{"n":"Yarde Metals, Inc.","b":"719","y":[2027],"x":270.6,"yp":1003.3,"note":""},{"n":"YG Aero - Yellow Green Aerospace, Inc.","b":"561","y":[2026],"x":135.6,"yp":463.3,"note":""},{"n":"Yokohama Aerospace America, Inc.","b":"874","y":[2027],"x":293.6,"yp":260.3,"note":""},{"n":"Zeman Tool And Manufacturing Co, Inc.","b":"832","y":[2025,2026,2027],"x":293.6,"yp":823.3,"note":""},{"n":"Zendex Tool/GoJak","b":"1346","y":[2027],"x":642.5,"yp":643.3,"note":""},{"n":"Zenith Aviation","b":"757","y":[2027],"x":270.6,"yp":508.3,"note":""}];
+const STATS = {"walk1": 700, "walk2": 700, "nearMax": 100, "nearAvg": 50, "hist": {"3": 58, "1": 178, "2": 88, "4": 20, "0": 24, "5": 9}, "every": 9, "pool5": 9, "pool4": 20, "n": 377};
 const W = 770, H = 1250, IMG = 'pbexpo-2027-floorplan.png', ENTR = [357, 1235];
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('map'), stage = document.getElementById('stage'), tip = document.getElementById('tip');
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byBooth = {}; DATA.forEach(d => { (byBooth[d.b] = byBooth[d.b] || []).push(d); });
 const targets = DATA.filter(d => d.t);
 const DAY = {1: targets.filter(d => d.d === 1).sort((a,b)=>a.s-b.s), 2: targets.filter(d => d.d === 2).sort((a,b)=>a.s-b.s)};
 const TL = {1:'Must-get', 2:'Backup', 3:'Bonus'};
+const lab = d => d.t === 1 ? (d.d === 1 ? 'A' : 'B') + d.s : d.t === 2 ? 'B' : '+';
+const bcls = d => d.t === 1 ? 'bd' + d.d : 'bt' + (d.t || 0);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- views (shareable: #map, #why, #kit) ----
+const VIEWS = ['map', 'why', 'kit'];
+let fitted = false;
+function show(v, push) {
+  if (!VIEWS.includes(v)) v = 'map';
+  VIEWS.forEach(x => { $('view-' + x).hidden = x !== v; });
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  if (push) { try { history.replaceState(null, '', '#' + v); } catch (e) {} }
+  if (v === 'map') requestAnimationFrame(() => { if (!fitted) fit(); });
+}
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { show(b.dataset.view, true); scrollTo(0, 0); }));
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) show(h); else if (/^b\d+/.test(h)) { show('map'); select(h.slice(1), true); } });
 
 // ---- status (per device) ----
 const SKEY = 'pbx27-walk-status-v1';
@@ -279,48 +415,39 @@ const gEx = el('g', {}, root), gRoute = el('g', {}, root), gLm = el('g', {}, roo
 const pts = d => [ENTR].concat(DAY[d].map(p => [p.px, p.py])).map(p => p.join(',')).join(' ');
 const route = {r1: el('polyline', {class: 'route r1', points: pts(1)}, gRoute), r2: el('polyline', {class: 'route r2', points: pts(2)}, gRoute)};
 const lm = el('g', {class: 'lm'}, gLm);
-el('circle', {cx: ENTR[0], cy: ENTR[1], r: 7, fill: '#E84700'}, lm);
+el('circle', {cx: ENTR[0], cy: ENTR[1], r: 7, fill: '#002857'}, lm);
 el('text', {x: ENTR[0], y: ENTR[1] - 14}, lm).textContent = 'Start: show entrance';
 const exEls = {};
-DATA.forEach(d => {
-  if (d.x == null) return;
-  const c = el('circle', {class: 'ex', cx: d.x, cy: d.yp, r: 11, tabindex: -1}, gEx);
-  c.dataset.b = d.b; exEls[d.b] = c;
-});
+DATA.forEach(d => { if (d.x == null) return; const c = el('circle', {class: 'ex', cx: d.x, cy: d.yp, r: 11}, gEx); c.dataset.b = d.b; exEls[d.b] = c; });
 const pinEls = {};
 targets.slice().sort((a,b)=>b.t-a.t).forEach(d => {
-  const g = el('g', {class: 'pin t' + d.t, tabindex: 0, role: 'button', 'aria-label': `${d.n}, booth ${d.b}, ${TL[d.t]}`}, gPins);
+  const g = el('g', {class: 'pin t' + d.t + (d.t === 1 ? ' d' + d.d : ''), tabindex: 0, role: 'button', 'aria-label': `${d.n}, booth ${d.b}, ${TL[d.t]}`}, gPins);
   g.dataset.b = d.b;
   const r = d.t === 1 ? 13 : 9;
-  el('circle', {class: 'halo', r: r + 6}, g);
-  el('circle', {class: 'ring', r: r + 3}, g);
-  el('circle', {class: 'dot', r}, g);
-  const lab = d.t === 1 ? (d.d === 1 ? 'A' : 'B') + d.s : '';
-  el('text', {}, g).textContent = lab;
+  el('circle', {class: 'halo', r: r + 6}, g); el('circle', {class: 'ring', r: r + 3}, g); el('circle', {class: 'dot', r}, g);
+  el('text', {}, g).textContent = d.t === 1 ? lab(d) : '';
   pinEls[d.b] = g;
 });
 
-// ---- view / pan / zoom ----
+// ---- view box / pan / zoom ----
 let vb = {x: 0, y: 0, w: W, h: H};
 const aspect = () => stage.clientWidth / Math.max(1, stage.clientHeight);
 function fit() {
+  if (!stage.clientWidth) return; fitted = true;
   const a = aspect();
-  if (W / H > a) { vb.w = W; vb.h = W / a; vb.x = 0; vb.y = (H - vb.h) / 2; }
-  else { vb.h = H; vb.w = H * a; vb.y = 0; vb.x = (W - vb.w) / 2; }
+  if (W / H > a) { vb.w = W; vb.h = W / a; vb.x = 0; vb.y = (H - vb.h) / 2; } else { vb.h = H; vb.w = H * a; vb.y = 0; vb.x = (W - vb.w) / 2; }
   apply();
 }
 const MINW = 140, maxW = () => Math.max(W, H * aspect()) * 1.15;
 function clamp() {
-  const a = aspect();
-  vb.w = Math.min(Math.max(vb.w, MINW), maxW()); vb.h = vb.w / a;
-  const padX = vb.w * 0.4, padY = vb.h * 0.4;
-  vb.x = Math.min(Math.max(vb.x, -padX), W - vb.w + padX);
-  vb.y = Math.min(Math.max(vb.y, -padY), H - vb.h + padY);
+  vb.w = Math.min(Math.max(vb.w, MINW), maxW()); vb.h = vb.w / aspect();
+  const px = vb.w * 0.4, py = vb.h * 0.4;
+  vb.x = Math.min(Math.max(vb.x, -px), W - vb.w + px); vb.y = Math.min(Math.max(vb.y, -py), H - vb.h + py);
 }
 function apply() {
+  if (!stage.clientWidth) return;
   clamp();
   svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  // keep pins a steady size on screen as the map zooms
   const k = Math.min(1.4, Math.max(0.35, vb.w / stage.clientWidth * 0.95));
   for (const b in pinEls) { const d = byBooth[b].find(x => x.t); pinEls[b].setAttribute('transform', `translate(${d.px},${d.py}) scale(${k})`); }
   route.r1.style.strokeWidth = route.r2.style.strokeWidth = 3.5 * k;
@@ -364,28 +491,23 @@ svg.addEventListener('pointerup', e => {
 });
 svg.addEventListener('pointercancel', up);
 svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
-svg.addEventListener('dblclick', e => { zoomAt(0.5, e.clientX, e.clientY); });
+svg.addEventListener('dblclick', e => zoomAt(0.5, e.clientX, e.clientY));
 svg.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('.pin'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(t.dataset.b, true); } });
-document.getElementById('zin').onclick = () => zoomAt(0.65);
-document.getElementById('zout').onclick = () => zoomAt(1.5);
-document.getElementById('zfit').onclick = fit;
-let hinted = true; const hideHint = () => { if (hinted) { document.getElementById('hint').style.display = 'none'; hinted = false; } };
+$('zin').onclick = () => zoomAt(0.65); $('zout').onclick = () => zoomAt(1.5); $('zfit').onclick = fit;
+let hinted = true; const hideHint = () => { if (hinted) { $('hint').style.display = 'none'; hinted = false; } };
 function hover(e) {
   const t = document.elementFromPoint(e.clientX, e.clientY);
   const hit = t && (t.closest('.pin') || t.closest('.ex'));
   if (!hit) { tip.style.display = 'none'; return; }
-  const list = byBooth[hit.dataset.b] || [];
   const r = stage.getBoundingClientRect();
-  tip.innerHTML = list.map(d => `<b>${esc(d.b)}</b> ${esc(d.n)}${d.t ? ' · ' + TL[d.t] : ''}`).join('<br>');
+  tip.innerHTML = (byBooth[hit.dataset.b] || []).map(d => `<b>${esc(d.b)}</b> ${esc(d.n)}${d.t ? ' · ' + TL[d.t] : ''}`).join('<br>');
   tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.display = 'block';
 }
-new ResizeObserver(() => { const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; vb.h = vb.w / aspect(); vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; apply(); }).observe(stage);
+new ResizeObserver(() => { if (!fitted) { fit(); return; } if (!stage.clientWidth) return; const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; vb.h = vb.w / aspect(); vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; apply(); }).observe(stage);
 
 // ---- layers ----
 const layer = {t1: true, t2: true, t3: true, r1: true, r2: true};
-document.querySelectorAll('#layers .chip').forEach(b => b.addEventListener('click', () => {
-  const l = b.dataset.l; layer[l] = !layer[l]; b.setAttribute('aria-pressed', String(layer[l])); drawLayers();
-}));
+document.querySelectorAll('#layers .chip').forEach(b => b.addEventListener('click', () => { const l = b.dataset.l; layer[l] = !layer[l]; b.setAttribute('aria-pressed', String(layer[l])); drawLayers(); }));
 function drawLayers() {
   for (const b in pinEls) { const d = byBooth[b].find(x => x.t); pinEls[b].classList.toggle('off', !layer['t' + d.t]); }
   route.r1.classList.toggle('off', !layer.r1); route.r2.classList.toggle('off', !layer.r2);
@@ -393,7 +515,8 @@ function drawLayers() {
 
 // ---- selection & detail ----
 let sel = null;
-const detail = document.getElementById('detail');
+const detail = $('detail');
+const STATES = [['todo','To do'],['booked','Booked'],['filmed','Filmed'],['skipped','Skipped']];
 function select(b, fly) {
   const list = byBooth[b]; if (!list) return;
   sel = b;
@@ -401,98 +524,138 @@ function select(b, fly) {
   if (pinEls[b]) pinEls[b].classList.add('sel'); else if (exEls[b]) exEls[b].classList.add('hit');
   const d0 = list.find(x => x.t) || list[0];
   const X = d0.t ? d0.px : d0.x, Y = d0.t ? d0.py : d0.yp;
-  if (fly && X != null) { flyTo(X, Y, Math.min(vb.w, 260)); pulse(X, Y); }
-  renderDetail(list);
-  renderList();
-  try { history.replaceState(null, '', '#b' + b); } catch (e) {}
+  if (fly && X != null) { flyTo(X, Y, Math.min(vb.w, 280)); gFx.innerHTML = ''; el('circle', {class: 'pulse', cx: X, cy: Y, r: 14}, gFx); }
+  renderDetail(list); renderList();
 }
-function pulse(x, y) { gFx.innerHTML = ''; el('circle', {class: 'pulse', cx: x, cy: y, r: 14}, gFx); }
-const STATES = [['todo','To do'],['booked','Booked'],['filmed','Filmed'],['skipped','Skipped']];
+const nearOf = d => targets.filter(o => o !== d && o.t > 1 && Math.hypot(o.px - d.px, o.py - d.py) < 120).sort((a, b) => Math.hypot(a.px - d.px, a.py - d.py) - Math.hypot(b.px - d.px, b.py - d.py)).slice(0, 3);
 function renderDetail(list) {
   detail.classList.remove('empty');
   detail.innerHTML = list.map(d => {
     const yrs = [2023, 2024, 2025, 2026, 2027].map(y => `<span class="yr${d.y.includes(y) ? '' : ' no'}">${y}</span>`).join('');
-    const badge = d.t === 1 ? (d.d === 1 ? 'A' : 'B') + d.s : d.t ? TL[d.t][0] : '·';
     const shows = d.y.length ? `${d.y.length} PBExpo${d.y.length > 1 ? 's' : ''} since 2023` : 'No PBExpo order found before 2027';
-    const st = status[d.b] || 'todo';
-    const near = d.t ? targets.filter(o => o !== d && o.t > 1 && Math.hypot(o.px - d.px, o.py - d.py) < 120).sort((a, b) => Math.hypot(a.px - d.px, a.py - d.py) - Math.hypot(b.px - d.px, b.py - d.py)).slice(0, 3) : [];
-    return `<div class="dhead"><div class="badge b${d.t}">${badge}</div><div><div class="dname">${esc(d.n)}</div>
+    const st = status[d.b] || 'todo', near = d.t ? nearOf(d) : [];
+    return `<div class="dhead"><div class="badge ${bcls(d)}">${d.t ? lab(d) : '·'}</div><div><div class="dname">${esc(d.n)}</div>
       <div class="dmeta">Booth <b>${esc(d.b)}</b>${d.t ? ' · ' + TL[d.t] + (d.t === 1 ? ' · Day ' + d.d + ', stop ' + d.s : '') : ''}</div></div></div>
       <div class="yrs">${yrs}</div><div class="dmeta">${shows}</div>
+      ${d.why ? `<div class="dwhy"><b>Why this stop:</b> ${esc(d.why)}</div>` : ''}
       ${d.note ? `<div class="dnote">${esc(d.note)}</div>` : ''}
       ${d.t ? `<div class="status" role="group" aria-label="Interview status">${STATES.map(([k, l]) => `<button data-st="${k}" data-b="${esc(d.b)}" aria-pressed="${st === k}">${l}</button>`).join('')}</div>` : ''}
       ${near.length ? `<div class="near">Nearby if they're unavailable: ${near.map(o => `<button data-go="${esc(o.b)}">${esc(o.n)} (${esc(o.b)})</button>`).join(', ')}</div>` : ''}`;
-  }).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">');
+  }).join('<hr style="border:0;border-top:1px solid #CEE2F4;margin:12px 0">');
 }
 detail.addEventListener('click', e => {
-  const s = e.target.closest('[data-st]'); if (s) { status[s.dataset.b] = s.dataset.st; if (s.dataset.st === 'todo') delete status[s.dataset.b]; saveStatus(); paintStatus(); renderDetail(byBooth[s.dataset.b]); renderList(); return; }
+  const s = e.target.closest('[data-st]'); if (s) { if (s.dataset.st === 'todo') delete status[s.dataset.b]; else status[s.dataset.b] = s.dataset.st; saveStatus(); paintStatus(); renderDetail(byBooth[s.dataset.b]); renderList(); return; }
   const g = e.target.closest('[data-go]'); if (g) select(g.dataset.go, true);
 });
 function paintStatus() {
   for (const b in pinEls) { const g = pinEls[b]; STATES.forEach(([k]) => g.classList.remove('st-' + k)); if (status[b]) g.classList.add('st-' + status[b]); }
   const t1 = targets.filter(d => d.t === 1);
-  document.getElementById('pFilmed').textContent = t1.filter(d => status[d.b] === 'filmed').length + '/' + t1.length;
-  document.getElementById('pBooked').textContent = targets.filter(d => status[d.b] === 'booked').length;
-  document.getElementById('pAll').textContent = targets.filter(d => status[d.b] === 'filmed').length;
+  $('pFilmed').textContent = t1.filter(d => status[d.b] === 'filmed').length + '/' + t1.length;
+  $('pBooked').textContent = targets.filter(d => status[d.b] === 'booked').length;
+  $('pAll').textContent = targets.filter(d => status[d.b] === 'filmed').length;
 }
 
 // ---- lists ----
 let tab = 'd1';
-const listEl = document.getElementById('list');
-document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b))); renderList(); }));
+const listEl = $('list');
+const setTab = t => { tab = t; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); renderList(); };
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 function renderList() {
   const rows = tab === 'd1' ? DAY[1] : tab === 'd2' ? DAY[2] : targets.filter(d => d.t === (tab === 't2' ? 2 : 3));
   listEl.innerHTML = rows.map(d => {
     const st = status[d.b];
-    const mark = d.t === 1 ? (d.d === 1 ? 'A' : 'B') + d.s : d.t === 2 ? 'B' : '+';
-    return `<button data-b="${esc(d.b)}" class="${sel === d.b ? 'sel' : ''}"><span class="sm b${d.t}">${mark}</span><span><span class="ln">${esc(d.n)}</span><br><span class="lm2">Booth ${esc(d.b)} · ${d.y.length ? d.y.length + ' shows' : 'first show'}</span></span>${st ? `<span class="st ${st}">${STATES.find(s => s[0] === st)[1]}</span>` : ''}</button>`;
+    return `<button data-b="${esc(d.b)}" class="${sel === d.b ? 'sel' : ''}"><span class="sm ${bcls(d)}">${lab(d)}</span><span><span class="ln">${esc(d.n)}</span><br><span class="lm2">Booth ${esc(d.b)} · ${d.y.length ? d.y.length + ' of 5 shows' : 'no earlier show found'}</span></span>${st ? `<span class="pill ${st}">${STATES.find(s => s[0] === st)[1]}</span>` : ''}</button>`;
   }).join('');
 }
 listEl.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) select(b.dataset.b, true); });
 
 // ---- route player ----
 let pday = 0, pi = -1;
-const ps = document.getElementById('ps');
-function playTo(i) {
-  if (!pday) return; const L = DAY[pday]; pi = (i + L.length) % L.length; const d = L[pi];
-  ps.textContent = `Day ${pday} · stop ${pi + 1} of ${L.length}: ${d.n}`; select(d.b, true);
-}
-[['pd1', 1], ['pd2', 2]].forEach(([id, n]) => document.getElementById(id).addEventListener('click', () => {
-  pday = n; document.getElementById('pd1').setAttribute('aria-pressed', String(n === 1)); document.getElementById('pd2').setAttribute('aria-pressed', String(n === 2));
-  tab = 'd' + n; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === tab)));
+function playTo(i) { if (!pday) return; const L = DAY[pday]; pi = (i + L.length) % L.length; const d = L[pi]; $('ps').textContent = `Day ${pday} · stop ${pi + 1} of ${L.length}: ${d.n}`; select(d.b, true); }
+function startDay(n) {
+  pday = n; $('pd1').setAttribute('aria-pressed', String(n === 1)); $('pd2').setAttribute('aria-pressed', String(n === 2));
+  setTab('d' + n);
   layer.r1 = n === 1; layer.r2 = n === 2; document.querySelectorAll('#layers [data-l^=r]').forEach(c => c.setAttribute('aria-pressed', String(layer[c.dataset.l]))); drawLayers();
   playTo(0);
-}));
-document.getElementById('next').onclick = () => pday ? playTo(pi + 1) : document.getElementById('pd1').click();
-document.getElementById('prev').onclick = () => pday ? playTo(pi - 1) : document.getElementById('pd1').click();
+}
+$('pd1').onclick = () => startDay(1); $('pd2').onclick = () => startDay(2);
+$('next').onclick = () => pday ? playTo(pi + 1) : startDay(1);
+$('prev').onclick = () => pday ? playTo(pi - 1) : startDay(1);
 
 // ---- search ----
-const q = document.getElementById('q'), sugg = document.getElementById('sugg');
+const q = $('q'), sugg = $('sugg');
 let hits = [], hk = 0;
 function find() {
   const s = q.value.trim().toLowerCase(); gEx.querySelectorAll('.found').forEach(x => x.classList.remove('found'));
   if (!s) { sugg.style.display = 'none'; return; }
   hits = DATA.filter(d => d.n.toLowerCase().includes(s) || d.b.startsWith(s)).sort((a, b) => (b.t ? 4 - b.t : 0) - (a.t ? 4 - a.t : 0)).slice(0, 12);
-  hits.forEach(d => exEls[d.b] && exEls[d.b].classList.add('found'));
-  hk = 0;
+  hits.forEach(d => exEls[d.b] && exEls[d.b].classList.add('found')); hk = 0;
   sugg.innerHTML = hits.length ? hits.map((d, i) => `<button role="option" data-b="${esc(d.b)}" class="${i === hk ? 'k' : ''}">${esc(d.n)}<span>${d.t ? TL[d.t] + ' · ' : ''}Booth ${esc(d.b)}</span></button>`).join('') : '<button disabled>No exhibitor matches</button>';
   sugg.style.display = 'block';
 }
 q.addEventListener('input', find);
 q.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hk = (hk + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % Math.max(1, hits.length); [...sugg.children].forEach((c, i) => c.classList.toggle('k', i === hk)); }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && hits.length) { e.preventDefault(); hk = (hk + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; [...sugg.children].forEach((c, i) => c.classList.toggle('k', i === hk)); }
   if (e.key === 'Enter' && hits[hk]) { select(hits[hk].b, true); sugg.style.display = 'none'; q.blur(); }
   if (e.key === 'Escape') { q.value = ''; find(); }
 });
 sugg.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { select(b.dataset.b, true); sugg.style.display = 'none'; } });
 document.addEventListener('click', e => { if (!e.target.closest('.search')) sugg.style.display = 'none'; });
-document.getElementById('reset').onclick = () => { status = {}; saveStatus(); paintStatus(); renderList(); if (sel) renderDetail(byBooth[sel]); };
+$('reset').onclick = () => { status = {}; saveStatus(); paintStatus(); renderList(); if (sel) renderDetail(byBooth[sel]); };
+
+// ---- why view ----
+const fmt = n => n.toLocaleString('en-US');
+const t1 = targets.filter(d => d.t === 1), t2 = targets.filter(d => d.t === 2);
+const words = ['none','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const W0 = n => words[n] || String(n), Cap = s => s[0].toUpperCase() + s.slice(1);
+$('wLead').textContent = `${Cap(W0(STATS.every))} of the ${W0(t1.length)} have been at every show since 2023.`;
+$('wN').textContent = STATS.n;
+$('wEvery').textContent = STATS.every + ' of ' + t1.length; $('sEvery').textContent = STATS.every;
+$('wWalk1').textContent = '~' + fmt(STATS.walk1) + ' ft'; $('wWalk2').textContent = '~' + fmt(STATS.walk2) + ' ft';
+$('wNear').textContent = '~' + STATS.nearMax + ' ft'; $('wNear2').textContent = 'about ' + STATS.nearMax + ' feet';
+$('wPick5').textContent = STATS.every === STATS.pool5
+  ? `All ${STATS.pool5} companies at five of five are on the list.`
+  : `${STATS.every} of the ${STATS.pool5} companies at five of five are on the list.`;
+$('wPool4').textContent = STATS.pool4;
+const bk3 = t2.filter(d => d.y.length >= 3).length;
+$('wBk').textContent = bk3 === t2.length ? 'all at three or more PBExpos' : `${bk3} of them at three or more PBExpos`;
+const HL = [[5, 'Five of five'], [4, 'Four'], [3, 'Three'], [2, 'Two'], [1, 'One'], [0, 'None found']];
+const hmax = Math.max(...HL.map(([k]) => STATS.hist[k] || 0));
+$('hist').innerHTML = HL.map(([k, l]) => { const v = STATS.hist[k] || 0; return `<div class="brow"><span class="nm">${l}</span><div class="bar"><i class="${k >= 4 ? 'hot' : ''}" style="width:${(v / hmax * 100).toFixed(1)}%"></i></div><span class="num">${v}</span></div>`; }).join('');
+const dist = (a, b) => Math.hypot(a.px - b.px, a.py - b.py);
+const bkOf = d => t2.slice().sort((a, b) => dist(a, d) - dist(b, d))[0];
+const whyStop = d => { const n = bkOf(d); return `<div class="stop"><span class="sm ${bcls(d)}">${lab(d)}</span><div><b>${esc(d.n)}</b> <span class="bk">· Booth ${esc(d.b)}</span><p>${esc(d.why || '')}</p>${n ? `<span class="bk">Backup: ${esc(n.n)} (${esc(n.b)}) · </span>` : ''}<a href="#b${esc(d.b)}" data-show="${esc(d.b)}">Show on map</a></div></div>`; };
+$('whyDays').innerHTML = [1, 2].map(n => `<div class="day"><h3>Day ${n} · ${n === 1 ? 'Wednesday, March 10' : 'Thursday, March 11'}</h3><p class="dsub">${n === 1 ? 'West and center aisles' : 'Center and east aisles'} · about ${fmt(STATS['walk' + n])} feet of walking</p>${DAY[n].map(whyStop).join('')}</div>`).join('');
+$('whyDays').addEventListener('click', e => { const a = e.target.closest('[data-show]'); if (a) { e.preventDefault(); show('map', true); scrollTo(0, 0); requestAnimationFrame(() => select(a.dataset.show, true)); } });
+const pageUrl = v => location.href.split('#')[0] + '#' + v;
+const tidy = n => n.replace(/,?\s+(Inc\.?|LLC|Corporation|Corp\.?)$/i, '').replace(/,?\s+(Inc\.?|LLC)$/i, '').replace('CRS JET SPARES', 'CRS Jet Spares');
+const dayList = n => DAY[n].map(d => tidy(d.n)).join(', ');
+const walkTxt = STATS.walk1 === STATS.walk2 ? `about ${fmt(STATS.walk1)} ft of walking each` : `about ${fmt(STATS.walk1)} and ${fmt(STATS.walk2)} ft of walking`;
+$('teamsText').value = `PBExpo testimonial walk is up in Mission Control, under Design.
+
+The short version: we're filming exhibitors who keep coming back, because they're the best answer to "why come to PBExpo?" ${STATS.every} of our ${t1.length} have been at every show since 2023.
+
+Day 1 (Wed): ${dayList(1)}.
+Day 2 (Thu): ${dayList(2)}.
+
+Each day is one loop from the show entrance, ${walkTxt}. Every stop has a backup within ~${STATS.nearMax} ft.
+
+Full reasoning, stop by stop: ${pageUrl('why')}`;
+let tt = 0;
+const toast = m => { $('toast').textContent = m; clearTimeout(tt); tt = setTimeout(() => { $('toast').textContent = ''; }, 2500); };
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch (e) { const ta = $('teamsText'); if (text !== ta.value) { prompt('Copy this link:', text); return; } ta.focus(); ta.select(); toast('Press Ctrl+C or Cmd+C to copy'); }
+}
+$('copyTeams').onclick = () => copy($('teamsText').value, 'Copied. Paste it into Teams.');
+$('copyWhyLink').onclick = () => copy(pageUrl('why'), 'Link copied');
+$('copyLink').onclick = () => { const v = VIEWS.find(x => !$('view-' + x).hidden) || 'map'; copy(pageUrl(v), 'Link copied'); };
 
 // ---- start ----
-const top = document.querySelector('.top');
-new ResizeObserver(() => document.documentElement.style.setProperty('--toph', top.offsetHeight + 'px')).observe(top);
-fit(); drawLayers(); paintStatus(); renderList();
-const h = location.hash.match(/^#b(\d+)$/); if (h && byBooth[h[1]]) select(h[1], true);
+drawLayers(); paintStatus(); renderList();
+const h0 = location.hash.slice(1);
+if (/^b\d+/.test(h0)) { show('map'); requestAnimationFrame(() => { fit(); select(h0.slice(1), true); }); }
+else show(h0);
 }
 </script>
 </body>
