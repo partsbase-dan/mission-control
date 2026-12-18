@@ -132,6 +132,12 @@
 !design-capacity.html
 !design-capacity.js
 
+# PBExpo 2027 testimonial walk map (built from GTM-Strategy/dashboards/testimonial-walk,
+# behind pb-auth). Booths, exhibitor names and PBExpo show years only: no PartsBase
+# membership, tenure, revenue or contact data. Floor plan is the public event map.
+!pbexpo-testimonial-walk.html
+!pbexpo-2027-floorplan.png
+
 # GTM Priority Runway (built from GTM-Strategy/dashboards/runway, behind pb-auth)
 !runway.html
 
