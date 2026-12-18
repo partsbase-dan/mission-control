@@ -134,6 +134,49 @@
   .pill.filmed{background:var(--green-bg);color:var(--green)}.pill.booked{background:var(--amber-bg);color:var(--amber)}.pill.skipped{background:#EEF1F6;color:var(--muted)}
   .reset{margin-top:12px;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;min-height:32px}
 
+  /* exhibitors table view */
+  .tcard{padding:22px 0 0}
+  .tbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;padding:0 24px}
+  .tbar input{width:300px;max-width:100%;font-size:15px;min-height:42px;padding:0 12px;border:1px solid var(--pale);border-radius:10px;color:var(--navy)}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 24px 14px}
+  .fchip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;color:var(--muted)}
+  .fchip i{width:8px;height:8px;border-radius:50%;background:var(--c,#9AA6BC)}
+  .fchip em{font-style:normal;font-size:11.5px;color:#9AA6BC;font-variant-numeric:tabular-nums}
+  .fchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .fchip[aria-pressed=true] em{color:#B9D3F7}
+  .twrap{max-height:calc(100dvh - 300px);min-height:420px;overflow:auto;border-top:1px solid var(--line)}
+  table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+  .rt th{position:sticky;top:0;z-index:1;background:#F7FAFE;text-align:left;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding:0;border-bottom:1px solid var(--line);white-space:nowrap}
+  .rt th button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:11px 12px;width:100%;box-sizing:border-box}
+  .rt th button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .rt th .ar{opacity:.35;font-size:10px}
+  .rt th[aria-sort] .ar{opacity:1}
+  .rt th.nosort{padding:11px 12px}
+  .rt td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+  .rt tbody tr{cursor:pointer}
+  .rt tbody tr:hover td{background:#F7FAFE}
+  .rt tbody tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .rt .rn{width:44px;color:#9AA6BC;font-size:12px;font-variant-numeric:tabular-nums;text-align:right;padding-right:4px}
+  .rt .co{display:flex;align-items:center;gap:10px;min-width:220px}
+  .rt .av{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--track);color:var(--navy)}
+  .rt .av.d1{background:var(--blue);color:#fff}.rt .av.d2{background:var(--purple);color:#fff}.rt .av.t2{background:var(--navy);color:#fff}.rt .av.t3{background:var(--teal);color:#fff}
+  .rt .cn{font-weight:500;color:var(--navy);line-height:1.25}
+  .rt .bth{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+  .yt{display:inline-flex;gap:4px}
+  .yt span{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 6px;background:#DCEBFB;color:#005BB0}
+  .yt span.no{background:transparent;color:#C3CCDA;box-shadow:inset 0 0 0 1px #E3ECF7;font-weight:500}
+  .rt .sh{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);text-align:center}
+  .tag{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;white-space:nowrap}
+  .tag.d1{background:#DCEBFB;color:#005BB0}.tag.d2{background:#ECE6FA;color:#5131A8}.tag.t2{background:#E3E8F1;color:#002857}.tag.t3{background:#DBF5F0;color:#0B7A6B}
+  .tag.none{color:#9AA6BC;font-weight:500;padding-left:0}
+  .tag.todo{background:#EEF1F6;color:var(--muted)}.tag.booked{background:var(--amber-bg);color:var(--amber)}.tag.filmed{background:var(--green-bg);color:var(--green)}.tag.skipped{background:#F2F3F5;color:#9AA6BC;text-decoration:line-through}
+  .rt .nt{color:var(--muted);font-size:13px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rt tfoot td{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);border-bottom:0;font-size:13px;color:var(--muted);padding:11px 12px}
+  .rt tfoot b{color:var(--navy);font-size:14px}
+  .rt .empty td{text-align:center;color:var(--muted);padding:40px 12px;cursor:default}
+  @media(max-width:980px){.rt .c-nt{display:none}}
+  @media(max-width:640px){.seg button{padding:8px 9px;font-size:13px;white-space:nowrap}.ctl{gap:8px}.rt .c-pl,.rt .c-sh,.rt .rn{display:none}.tbar input{width:100%}.rt .co{min-width:170px}}
+
   /* why view */
   .crit{display:grid;gap:12px;margin:6px 0 0;padding:0;list-style:none;counter-reset:c}
   .crit li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
@@ -188,6 +231,7 @@
     <div class="ctl">
       <div class="seg" role="group" aria-label="View">
         <button aria-pressed="true" data-view="map">Map</button>
+        <button aria-pressed="false" data-view="list">Exhibitors</button>
         <button aria-pressed="false" data-view="why">Why this route</button>
         <button aria-pressed="false" data-view="kit">Interview kit</button>
       </div>
@@ -256,6 +300,37 @@
         <div class="list" id="list" role="tabpanel"></div>
         <button class="reset" id="reset">Clear statuses on this device</button>
       </aside>
+    </div>
+  </section>
+
+  <!-- EXHIBITORS -->
+  <section id="view-list" hidden>
+    <div class="card tcard">
+      <div class="tbar">
+        <div>
+          <span class="eyebrow">All exhibitors</span>
+          <h2>Every company on the 2027 floor</h2>
+          <p class="h2sub" style="margin:0">Sort by any column. Tap a row to see the booth on the map.</p>
+        </div>
+        <input id="tq" type="search" placeholder="Search company or booth" autocomplete="off" aria-label="Search exhibitors by company or booth">
+      </div>
+      <div class="fchips" id="fchips" role="group" aria-label="Filter exhibitors"></div>
+      <div class="twrap">
+        <table class="rt" id="rt">
+          <thead><tr>
+            <th class="rn nosort" scope="col">#</th>
+            <th scope="col"><button data-k="n">Company <span class="ar">↕</span></button></th>
+            <th scope="col"><button data-k="b">Booth <span class="ar">↕</span></button></th>
+            <th scope="col" class="nosort">PBExpo years</th>
+            <th scope="col" class="c-sh"><button data-k="sh">Shows <span class="ar">↕</span></button></th>
+            <th scope="col"><button data-k="role">On the walk <span class="ar">↕</span></button></th>
+            <th scope="col" class="c-pl"><button data-k="st">Status <span class="ar">↕</span></button></th>
+            <th scope="col" class="c-nt nosort">Notes</th>
+          </tr></thead>
+          <tbody id="rtb"></tbody>
+          <tfoot><tr><td colspan="8" id="rtf"></td></tr></tfoot>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -389,7 +464,7 @@ const bcls = d => d.t === 1 ? 'bd' + d.d : 'bt' + (d.t || 0);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- views (shareable: #map, #why, #kit) ----
-const VIEWS = ['map', 'why', 'kit'];
+const VIEWS = ['map', 'list', 'why', 'kit'];
 let fitted = false;
 function show(v, push) {
   if (!VIEWS.includes(v)) v = 'map';
@@ -553,6 +628,7 @@ function paintStatus() {
   $('pFilmed').textContent = t1.filter(d => status[d.b] === 'filmed').length + '/' + t1.length;
   $('pBooked').textContent = targets.filter(d => status[d.b] === 'booked').length;
   $('pAll').textContent = targets.filter(d => status[d.b] === 'filmed').length;
+  if (typeof renderTable === 'function') renderTable();
 }
 
 // ---- lists ----
@@ -650,6 +726,54 @@ async function copy(text, msg) {
 $('copyTeams').onclick = () => copy($('teamsText').value, 'Copied. Paste it into Teams.');
 $('copyWhyLink').onclick = () => copy(pageUrl('why'), 'Link copied');
 $('copyLink').onclick = () => { const v = VIEWS.find(x => !$('view-' + x).hidden) || 'map'; copy(pageUrl(v), 'Link copied'); };
+
+// ---- exhibitors table ----
+const ROLE = d => d.t === 1 ? (d.d === 1 ? 1 : 2) : d.t === 2 ? 3 : d.t === 3 ? 4 : 9;
+const roleTag = d => d.t === 1 ? `<span class="tag d${d.d}">${lab(d)} · Day ${d.d}, stop ${d.s}</span>` : d.t === 2 ? '<span class="tag t2">Backup</span>' : d.t === 3 ? '<span class="tag t3">Bonus</span>' : '<span class="tag none">Not on the walk</span>';
+const ST = {todo: 0, booked: 1, filmed: 2, skipped: 3};
+const FILTERS = [
+  ['all', 'All', null, () => true],
+  ['t1', 'Must-gets', '#007FE9', d => d.t === 1],
+  ['t2', 'Backups', '#002857', d => d.t === 2],
+  ['t3', 'Bonus', '#12B5A0', d => d.t === 3],
+  ['five', 'At all 5 shows', '#7FB6EC', d => d.y.length === 5],
+  ['booked', 'Booked', '#C98A2E', d => d.t && status[d.b] === 'booked'],
+  ['filmed', 'Filmed', '#0E7A4E', d => d.t && status[d.b] === 'filmed'],
+];
+let tf = 'all', tsort = {k: 'role', dir: 1};
+const tq = $('tq'), rtb = $('rtb');
+const avCls = d => d.t === 1 ? 'd' + d.d : d.t ? 't' + d.t : '';
+const initial = n => (n.match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase();
+const sortVal = (d, k) => k === 'n' ? d.n.toLowerCase() : k === 'b' ? parseInt(d.b, 10) || 0 : k === 'sh' ? -d.y.length : k === 'role' ? ROLE(d) * 100 + (d.s || 0) : k === 'st' ? (d.t ? ST[status[d.b] || 'todo'] : 9) : 0;
+function renderChips() {
+  $('fchips').innerHTML = FILTERS.map(([k, l, c, f]) => `<button class="fchip" data-f="${k}" aria-pressed="${tf === k}"${c ? ` style="--c:${c}"` : ''}>${c ? '<i></i>' : ''}${l}<em>${DATA.filter(f).length}</em></button>`).join('');
+}
+function renderTable() {
+  renderChips();
+  const f = FILTERS.find(x => x[0] === tf)[3], s = tq.value.trim().toLowerCase();
+  const rows = DATA.filter(d => f(d) && (!s || d.n.toLowerCase().includes(s) || d.b.startsWith(s)))
+    .sort((a, b) => { const k = tsort.k, va = sortVal(a, k), vb = sortVal(b, k); return (va < vb ? -1 : va > vb ? 1 : (parseInt(a.b, 10) - parseInt(b.b, 10))) * tsort.dir; });
+  document.querySelectorAll('#rt th button').forEach(b => { const th = b.parentElement; if (b.dataset.k === tsort.k) { th.setAttribute('aria-sort', tsort.dir > 0 ? 'ascending' : 'descending'); b.querySelector('.ar').textContent = tsort.dir > 0 ? '↑' : '↓'; } else { th.removeAttribute('aria-sort'); b.querySelector('.ar').textContent = '↕'; } });
+  rtb.innerHTML = rows.length ? rows.map((d, i) => {
+    const st = d.t ? (status[d.b] || 'todo') : null;
+    const yrs = [2023, 2024, 2025, 2026, 2027].map(y => `<span class="${d.y.includes(y) ? '' : 'no'}">'${String(y).slice(2)}</span>`).join('');
+    return `<tr tabindex="0" data-b="${esc(d.b)}"><td class="rn">${i + 1}</td>
+      <td><div class="co"><span class="av ${avCls(d)}">${esc(initial(d.n))}</span><span class="cn">${esc(d.n)}</span></div></td>
+      <td class="bth">${esc(d.b)}</td><td><span class="yt" aria-label="${d.y.length ? 'Exhibited ' + d.y.join(', ') : 'No earlier show found'}">${yrs}</span></td>
+      <td class="sh c-sh">${d.y.length}</td><td>${roleTag(d)}</td>
+      <td class="c-pl">${st ? `<span class="tag ${st}">${STATES.find(x => x[0] === st)[1]}</span>` : ''}</td>
+      <td class="nt c-nt" title="${esc(d.note || d.why || '')}">${esc(d.note || '')}</td></tr>`;
+  }).join('') : '<tr class="empty"><td colspan="8">No exhibitors match. Try another search or filter.</td></tr>';
+  const nT = rows.filter(d => d.t).length;
+  $('rtf').innerHTML = `<b>${rows.length}</b> of ${DATA.length} exhibitors${nT ? ` · ${nT} on the walk` : ''}`;
+}
+$('fchips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { tf = b.dataset.f; renderTable(); } });
+document.querySelectorAll('#rt th button').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k; tsort = {k, dir: tsort.k === k ? -tsort.dir : 1}; renderTable(); }));
+tq.addEventListener('input', renderTable);
+const openRow = tr => { show('map', true); scrollTo(0, 0); requestAnimationFrame(() => { if (!fitted) fit(); select(tr.dataset.b, true); }); };
+rtb.addEventListener('click', e => { const tr = e.target.closest('tr[data-b]'); if (tr) openRow(tr); });
+rtb.addEventListener('keydown', e => { const tr = e.target.closest('tr[data-b]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openRow(tr); } });
+renderTable();
 
 // ---- start ----
 drawLayers(); paintStatus(); renderList();
